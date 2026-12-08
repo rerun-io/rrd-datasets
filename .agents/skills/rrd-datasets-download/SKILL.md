@@ -44,6 +44,10 @@ Wait for the user's go.
 
 ## 4. Copy
 
+The command in `references/rclone.md` is written for an S3-compatible bucket or a local folder.
+For another kind of bucket, add the matching flags for that provider, which `pixi exec rclone help flags <backend>` lists.
+For example, a GCS bucket with no rclone remote works as `:gcs:<bucket>/<prefix>` with `--gcs-env-auth --gcs-no-check-bucket --gcs-bucket-policy-only`, after the user runs `gcloud auth application-default login`.
+
 Run a copy that ends within a few minutes yourself.
 For a longer copy, give the user the command to run in their own terminal, inside `tmux` or `screen`, with `--log-file rrd-copy.log`.
 
