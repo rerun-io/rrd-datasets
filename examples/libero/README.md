@@ -4,8 +4,6 @@
 This example converts each demo into four Rerun recordings (`.rrd`).
 One recording corresponds to one layer: the demo itself, its metadata properties, the posed robot model, and the two cameras placed in the scene.
 
-**Status: incubating.** Download, conversion, the urdf and cameras layers, the default blueprint, catalog registration, and the remote Modal conversion work; publishing the converted bucket is still to come.
-
 Below is the viewer showing a converted demo with the default blueprint.
 
 ![LIBERO in the Rerun viewer](init_blueprint.png)
@@ -26,10 +24,24 @@ The [default blueprint](#3-view) puts the task instruction and the posed arm on 
 This example does not redistribute the dataset.
 Data is downloaded at runtime from the original Hugging Face repo.
 
-### Converted `.rrd` Dataset
+## Converted Recordings
 
-Converted recordings will be published to a Hugging Face bucket when ready.
+The converted recordings of the whole dataset are in the `libero` folder of a public bucket at `https://public.rrd.store`.
 They are built from source revision [`f13aa24a`](https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/tree/f13aa24a3da8c43c7225569f28c562979fa0e35a), dated 2025-05-18, with rerun-sdk 0.37.0.
+The bucket's [README](https://public.rrd.store/libero/README.md) lists the files and their licenses.
+
+To download the sample set, the five sample task files (250 demos, 1.55 GB), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following.
+It downloads the samples into `rrds/libero/`:
+
+```bash
+pixi run -e libero download-rrd-samples
+```
+
+Note that the download replaces any recordings already there.
+Once you have samples ready, you can skip steps 1 and 2 of [Local Runs](#local-runs) and go to [View](#3-view).
+
+To download other samples, or to copy the whole dataset into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
+Without a coding agent, follow its [rclone steps](../../.agents/skills/rrd-datasets-download/references/rclone.md).
 
 ## Local Runs
 

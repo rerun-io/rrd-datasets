@@ -24,7 +24,7 @@ mkdir -p rrds
 cp examples/libero/rrd_samples.txt rrds/files.txt
 ```
 
-For the whole dataset or a part of it, download the manifest, which lists every recording file with its size and episode properties.
+For the whole dataset or a part of it, download the manifest, which lists every recording file with its size and episode properties (see [Manifest columns](#manifest-columns)).
 Edit the `wanted` line to pick files, and the script prints their count and size:
 
 ```bash
@@ -96,3 +96,34 @@ For a long copy, run it inside `tmux` or `screen`, and add `--log-file rrd-copy.
 
 The files keep their bucket paths under the destination.
 In `rrds/libero/`, the example's View and Local Catalog steps work on them unchanged.
+
+## Manifest columns
+
+Every manifest has one row per recording file, with these columns:
+
+| Column         | Content                                                                        |
+| -------------- | ------------------------------------------------------------------------------ |
+| `path`         | File path in the dataset folder, such as `base/episode_00800.rrd`              |
+| `bytes`        | File size                                                                      |
+| `layer`        | The file's layer, null for the assets and the blueprint                        |
+| `recording_id` | Episode id, such as `episode_00800` or `libero_goal/turn_on_the_stove__demo_0` |
+| `sample`       | Whether the file is in the example's `rrd_samples.txt`                         |
+
+The LIBERO layers are `base`, `properties`, `urdf` and `cameras`, and each demo has these properties:
+
+| Column        | Content                                                                                    |
+| ------------- | ------------------------------------------------------------------------------------------ |
+| `suite`       | `libero_10`, `libero_90`, `libero_goal`, `libero_object` or `libero_spatial`               |
+| `task`        | Task file name, such as `KITCHEN_SCENE3_turn_on_the_stove`                                 |
+| `scene`       | Scene prefix of the task file name, such as `KITCHEN_SCENE3`, empty when the name has none |
+| `language`    | Task instruction, such as `turn on the stove`                                              |
+| `env_name`    | Simulation environment, such as `Libero_Kitchen_Tabletop_Manipulation`                     |
+| `num_samples` | Number of time steps in the demo                                                           |
+
+The MolmoAct2 layers are `base`, `urdf`, `cameras` and `stats`, and each episode has these properties:
+
+| Column          | Content                                    |
+| --------------- | ------------------------------------------ |
+| `episode_index` | Episode index in the source dataset        |
+| `task`          | Task instruction, such as `spell out CVPR` |
+| `length`        | Number of frames, at 30 fps                |

@@ -23,7 +23,7 @@ Ask which dataset, LIBERO or MolmoAct2, and which scope: the sample set, a part 
 For the sample set into `rrds/<folder>/`, suggest `pixi run -e <environment> download-rrd-samples` instead, which needs no rclone.
 
 For a part, download the manifest and look up the values the request names, such as the distinct `task` values.
-The "Converted Recordings" section of `examples/<folder>/README.md` describes the manifest columns.
+The column tables are at the end of `references/rclone.md`.
 Values differ in small ways, for example MolmoAct2 has both `Spell out Ai2` and `spell out AI2`.
 When a request matches several values or none, show the candidates and let the user choose.
 
