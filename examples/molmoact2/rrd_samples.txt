@@ -1,4 +1,7 @@
 # The files `download-rrd-samples` downloads, as paths in the molmoact2 folder of https://public.rrd.store
+README.md
+LICENSE
+LICENSE-YAM
 assets/urdf-model-left.rrd
 assets/urdf-model-right.rrd
 blueprints/default.rbl

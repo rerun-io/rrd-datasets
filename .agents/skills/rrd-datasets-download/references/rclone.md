@@ -17,7 +17,7 @@ For MolmoAct2, write `molmoact2` where they say `libero`, and use the `molmo` pi
 
 The bucket cannot be listed, so rclone copies the files named in `rrds/files.txt`.
 
-For the sample set, start from the example's list:
+For the sample set, copy the example's list, which also names the README and the license files:
 
 ```bash
 mkdir -p rrds
@@ -60,10 +60,12 @@ wanted = pc.and_(pc.equal(manifest["suite"], "libero_10"), pc.equal(manifest["la
 wanted = pc.equal(manifest["task"], "spell out CVPR")
 ```
 
-Then add the files that describe the dataset and its license:
+The manifest lists only recording files, so add the README and the license files (for MolmoAct2, `LICENSE-YAM` instead of `NOTICE`).
+For the whole dataset, add `manifest.parquet` as well:
 
 ```bash
-printf 'README.md\nmanifest.parquet\nLICENSE\nNOTICE\n' >> rrds/files.txt  # MolmoAct2: LICENSE-YAM instead of NOTICE
+printf 'README.md\nLICENSE\nNOTICE\n' >> rrds/files.txt
+echo manifest.parquet >> rrds/files.txt  # whole dataset only
 ```
 
 ## 3. Estimate the time

@@ -1,4 +1,7 @@
 # The files `download-rrd-samples` downloads, as paths in the libero folder of https://public.rrd.store
+README.md
+LICENSE
+NOTICE
 assets/urdf-model.rrd
 blueprints/default.rbl
 base/libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it__demo_0.rrd
