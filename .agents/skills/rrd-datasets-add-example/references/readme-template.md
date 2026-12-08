@@ -21,12 +21,16 @@ The README then never holds a stub, and it never describes something that does n
 | `blueprint.py`                      | 3. View, the screenshot, 4. Upload the blueprint                                                                       |
 | `catalog.py`                        | 4. Local Catalog                                                                                                       |
 | `modal_jobs/`                       | Remote Convert Example on Modal, steps 1 to 3                                                                          |
-| the final pass                      | the opening paragraph, the status line, Converted `.rrd` Dataset, References, the root README row                      |
+| the final pass                      | the opening paragraph, the status line, Converted Recordings, References, the root README row                          |
 
 Sections tied to one module are written once.
 Mapping to Rerun, More about Layers, and Rerun APIs demonstrated grow by one entry per layer.
-The final pass covers what depends on the whole: the opening paragraph names the layer set, and the bucket, revision, and SDK lines exist only after publication.
-The root README table has the columns Dataset, Domain, Input, Rerun HF bucket, and Status.
+The final pass covers what depends on the whole: the opening paragraph names the layer set, and the Converted Recordings section exists only after publication.
+Publication puts the recordings and their `manifest.parquet` in the `[dataset]` folder of `https://public.rrd.store`, and adds `rrd_samples.txt` beside the README.
+It happens outside this repository, so write the section only once the folder exists.
+Then also add the dataset to the `rrd-datasets-download` skill: the dataset question in its `SKILL.md`, and the manifest columns at the end of its `references/rclone.md`.
+The root README table has the columns Dataset, Domain, Input, Converted recordings, and Status.
+The Converted recordings cell links to the example's section, as in ``[`libero via public.rrd.store`](examples/libero#converted-recordings)``.
 
 ## How to fill it
 
@@ -99,11 +103,26 @@ The [Modal](https://modal.com/)-based [remote version](#remote-convert-example-o
 This example does not redistribute the dataset.
 Data is downloaded at runtime from the original Hugging Face repo.
 
-### Converted `.rrd` Dataset
+<!-- Add this section once the recordings are published, and leave it out until then. -->
 
-Converted recordings are published at [`[namespace]/[dataset]`](https://huggingface.co/buckets/[namespace]/[dataset]) — download them directly if you only want the Rerun data.
+## Converted Recordings
+
+The converted recordings of the whole dataset are in the `[dataset]` folder of a public bucket at `https://public.rrd.store`.
 They are built from source revision [`[short sha]`](https://huggingface.co/datasets/[org/repo]/tree/[full sha]), dated [YYYY-MM-DD], with rerun-sdk [version].
-<!-- Before publication the first sentence reads: "Converted recordings will be published to a Hugging Face bucket when ready." -->
+The bucket's [README](https://public.rrd.store/[dataset]/README.md) lists the files and their licenses.
+
+To download the sample set, the [N] sample [unit]s ([N] [episode]s, [size]), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following.
+It downloads the samples into `rrds/[dataset]/`:
+
+```bash
+pixi run -e [env] download-rrd-samples
+```
+
+Note that the download replaces any recordings already there.
+Once you have samples ready, you can skip steps 1 and 2 of [Local Runs](#local-runs) and go to [View](#3-view).
+
+To download other samples, or to copy the whole dataset into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
+Without a coding agent, follow its [rclone steps](../../.agents/skills/rrd-datasets-download/references/rclone.md).
 
 ## Local Runs
 

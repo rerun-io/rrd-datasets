@@ -55,7 +55,8 @@ examples/
         tests/
 packages/
     rrd_datasets_common/    utilities shared by the datasets: path helpers,
-                            HuggingFace repo access, storage backends, Modal image and jobs
+                            HuggingFace repo access, storage backends, Modal image and jobs,
+                            downloads from the public bucket
         tests/              the pin test and the shared-utility tests
 ```
 
@@ -102,17 +103,19 @@ hiw-500 and libero have one each, `assets/urdf-model.rrd`, written by `urdf_laye
 Every example names its stages the same way.
 The environment flag picks which example they run on (`-e hiw`, `-e libero`).
 
-| Task               | What it does                                                                                                     |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `download`         | Downloads the sample [unit]s into `data/[Dataset Name]/`.                                                        |
-| `convert`          | Writes every layer for the downloaded episodes.                                                                  |
-| `blueprint`        | Writes the viewer layouts, at least `default.rbl`.                                                               |
-| `register`         | Registers the episodes on a catalog, attaches the assets, and installs `default.rbl` as the dataset's blueprint. |
-| `convert-on-modal` | Converts the whole dataset on Modal workers, straight into the bucket.                                           |
-| `upload-blueprint` | Copies the blueprints into the bucket.                                                                           |
-| `upload-asset`     | Copies the shared assets into the bucket.                                                                        |
+| Task                   | What it does                                                                                                     |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `download`             | Downloads the sample [unit]s into `data/[Dataset Name]/`.                                                        |
+| `download-rrd-samples` | Downloads the published recordings listed in `rrd_samples.txt` into `rrds/[dataset]/`.                           |
+| `convert`              | Writes every layer for the downloaded episodes.                                                                  |
+| `blueprint`            | Writes the viewer layouts, at least `default.rbl`.                                                               |
+| `register`             | Registers the episodes on a catalog, attaches the assets, and installs `default.rbl` as the dataset's blueprint. |
+| `convert-on-modal`     | Converts the whole dataset on Modal workers, straight into the bucket.                                           |
+| `upload-blueprint`     | Copies the blueprints into the bucket.                                                                           |
+| `upload-asset`         | Copies the shared assets into the bucket.                                                                        |
 
 A task exists only where the dataset needs it.
+`download-rrd-samples` comes with publication, since `rrd_samples.txt` exists only then.
 abc-130k has no shared asset and so no `upload-asset`, and it adds a `demo` task of its own.
 hiw-500 and libero also have one task per layer, named `convert-[layer]`.
 
