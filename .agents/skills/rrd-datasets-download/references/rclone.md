@@ -1,0 +1,98 @@
+# Copy recordings with rclone
+
+These steps copy converted recordings from the public bucket at `https://public.rrd.store` to a local folder or to your own bucket.
+Run the commands from the repository root.
+`pixi exec rclone` runs rclone without installing it, and an installed `rclone` works the same.
+
+The commands copy LIBERO.
+For MolmoAct2, write `molmoact2` where they say `libero`, and use the `molmo` pixi environment.
+
+## 1. Pick a destination
+
+- A local folder, such as `rrds/libero`, where the example's View and Local Catalog steps read the files.
+- Your own bucket, through an rclone remote you set up with `pixi exec rclone config` (see the [rclone docs](https://rclone.org/docs/)).
+  Write it as `<remote>:<bucket>/<prefix>`, such as `my-s3:my-bucket/libero`.
+
+## 2. Write the file list
+
+The bucket cannot be listed, so rclone copies the files named in `rrds/files.txt`.
+
+For the sample set, start from the example's list:
+
+```bash
+mkdir -p rrds
+cp examples/libero/rrd_samples.txt rrds/files.txt
+```
+
+For the whole dataset or a part of it, download the manifest, which lists every recording file with its size and episode properties.
+Edit the `wanted` line to pick files, and the script prints their count and size:
+
+```bash
+mkdir -p rrds/libero
+curl -fo rrds/libero/manifest.parquet https://public.rrd.store/libero/manifest.parquet
+pixi run -e libero python - > rrds/files.txt <<'EOF'
+import sys
+
+import pyarrow as pa
+import pyarrow.compute as pc
+import pyarrow.parquet as pq
+
+manifest = pq.read_table("rrds/libero/manifest.parquet")
+wanted = pc.equal(manifest["suite"], "libero_10")
+# The assets and the blueprint, which every episode needs. `or_kleene` keeps them, though `wanted` is null there.
+shared = pc.is_null(manifest["layer"])
+selected = manifest.filter(pc.or_kleene(wanted, shared))
+print("\n".join(selected["path"].to_pylist()))
+print(f"{selected.num_rows} files, {pc.sum(selected['bytes']).as_py() / 1e9:.1f} GB", file=sys.stderr)
+EOF
+```
+
+Other `wanted` lines:
+
+```python
+# Every file, for the whole dataset.
+wanted = pc.is_valid(manifest["path"])
+# Only the base and urdf layers. Keep `base` for a local copy: the register task finds episodes by it.
+wanted = pc.is_in(manifest["layer"], value_set=pa.array(["base", "urdf"]))
+# Only the base layer of libero_10.
+wanted = pc.and_(pc.equal(manifest["suite"], "libero_10"), pc.equal(manifest["layer"], "base"))
+# One MolmoAct2 task.
+wanted = pc.equal(manifest["task"], "spell out CVPR")
+```
+
+Then add the files that describe the dataset and its license:
+
+```bash
+printf 'README.md\nmanifest.parquet\nLICENSE\nNOTICE\n' >> rrds/files.txt  # MolmoAct2: LICENSE-YAM instead of NOTICE
+```
+
+## 3. Estimate the time
+
+rclone passes every byte through the machine it runs on, so a copy into a bucket downloads and uploads each file there.
+The time is about the total size divided by that machine's throughput:
+
+| Machine that runs rclone      | Throughput       | Whole LIBERO (47.2 GB) | Whole MolmoAct2 (2.42 TB) |
+| ----------------------------- | ---------------- | ---------------------- | ------------------------- |
+| Home connection, 100 Mbit/s   | 10 MB/s          | 80 minutes             | 3 days                    |
+| Office connection, 1 Gbit/s   | 100 MB/s         | 8 minutes              | 7 hours                   |
+| Cloud machine near the bucket | 300 MB/s or more | 3 minutes              | 2 hours                   |
+
+To measure your throughput, copy the sample set first and read the average speed in rclone's summary.
+
+Downloads from `public.rrd.store` are free.
+The destination's provider may bill storage and one write request per file, and a cloud machine may bill the upload as outbound traffic.
+
+## 4. Copy
+
+```bash
+pixi exec rclone copy :http:libero <destination> --http-url https://public.rrd.store \
+  --files-from rrds/files.txt --no-traverse --size-only --transfers 32 --progress
+```
+
+Keep `--no-traverse`: without it, rclone tries to list the bucket folder and fails with `directory not found`.
+`--size-only` skips files already at the destination with the same size.
+So running the command again resumes an interrupted copy, and transfers nothing once the copy is complete.
+For a long copy, run it inside `tmux` or `screen`, and add `--log-file rrd-copy.log`.
+
+The files keep their bucket paths under the destination.
+In `rrds/libero/`, the example's View and Local Catalog steps work on them unchanged.

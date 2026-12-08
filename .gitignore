@@ -37,3 +37,4 @@ CLAUDE.md
 !.agents/skills/
 .agents/skills/*
 !.agents/skills/rrd-datasets-add-example/
+!.agents/skills/rrd-datasets-download/
