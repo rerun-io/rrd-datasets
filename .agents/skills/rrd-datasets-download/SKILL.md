@@ -33,6 +33,7 @@ When a request matches several values or none, show the candidates and let the u
   Keep the `base` layer in any layer selection, since the register task finds episodes by it.
 - A bucket: run `pixi exec rclone listremotes` to show the user's rclone remotes, then ask for the bucket and prefix, such as `my-s3:my-bucket/molmoact2`.
   When the user has no remote, point them to `pixi exec rclone config` and https://rclone.org/docs/ to set one up themselves.
+  The bucket must already exist, since the copy does not create it.
   Never ask for keys, and never read the rclone config file.
 
 ## 3. Report the size and time

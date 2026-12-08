@@ -86,12 +86,18 @@ The destination's provider may bill storage and one write request per file, and 
 
 ```bash
 pixi exec rclone copy :http:libero <destination> --http-url https://public.rrd.store \
-  --files-from rrds/files.txt --no-traverse --size-only --transfers 32 --progress
+  --files-from rrds/files.txt --no-traverse --size-only --s3-no-check-bucket \
+  --transfers 32 --progress
 ```
 
-Keep `--no-traverse`: without it, rclone tries to list the bucket folder and fails with `directory not found`.
-`--size-only` skips files already at the destination with the same size.
-So running the command again resumes an interrupted copy, and transfers nothing once the copy is complete.
+- `--no-traverse`: the bucket cannot be listed, and without this flag rclone tries to list it and fails with `directory not found`.
+- `--s3-no-check-bucket`: stops rclone from trying to create the destination bucket.
+  Without the flag, the copy fails when your key has no permission to create buckets, or when the bucket is in an S3 account-regional namespace.
+  Create the bucket before you copy.
+  Destinations other than S3-compatible buckets ignore the flag.
+- `--size-only`: files already at the destination with the same size are skipped.
+  Running the command again resumes an interrupted copy, and transfers nothing once the copy is complete.
+
 For a long copy, run it inside `tmux` or `screen`, and add `--log-file rrd-copy.log`.
 
 The files keep their bucket paths under the destination.
