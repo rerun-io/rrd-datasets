@@ -100,8 +100,7 @@ The [Modal](https://modal.com/)-based [remote version](#remote-convert-example-o
   The Modal job supports the full dataset conversion with options to filter or limit [unit]s.
 - **Access**: public, not gated. <!-- Gated: "gated — accept the terms on Hugging Face, then authenticate (`pixi run -e [env] hf auth login`, or set `$HF_TOKEN`)." -->
 
-This example does not redistribute the dataset.
-Data is downloaded at runtime from the original Hugging Face repo.
+The conversion does not redistribute the source dataset: it downloads it at runtime from the original Hugging Face repo.
 
 <!-- Add this section once the recordings are published, and leave it out until then. -->
 

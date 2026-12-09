@@ -21,8 +21,7 @@ The [default blueprint](#3-view) puts the task instruction and the posed arm on 
 - **Subset used**: the local demo runs on five sample task files (~3.4 GB), one per suite, all listed in [observations.md](observations.md#sample-files).
 - **Access**: public, not gated.
 
-This example does not redistribute the dataset.
-Data is downloaded at runtime from the original Hugging Face repo.
+The conversion does not redistribute the source dataset: it downloads it at runtime from the original Hugging Face repo.
 
 ## Converted Recordings
 

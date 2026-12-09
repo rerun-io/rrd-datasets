@@ -29,8 +29,7 @@ The [Modal](https://modal.com/)-based [remote version](#remote-convert-example-o
   The Modal job supports the full dataset conversion with options to filter or limit episodes.
 - **Access**: public, not gated.
 
-This example does not redistribute the dataset.
-Data is downloaded at runtime from the original Hugging Face repo.
+The conversion does not redistribute the source dataset: it downloads it at runtime from the original Hugging Face repo.
 
 ### Converted `.rrd` Dataset
 
