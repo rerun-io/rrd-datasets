@@ -49,9 +49,14 @@ def download_samples(dataset: str, sample_list: Path, rrd_dir: Path, base_url: s
         ThreadPoolExecutor(PARALLEL_DOWNLOADS) as pool,
     ):
         jobs = [pool.submit(download_file, client, f"{folder_url}/{path}", rrd_dir / path) for path in paths]
-        for done, job in enumerate(as_completed(jobs), start=1):
-            job.result()
-            print(f"\r  {done}/{len(jobs)} files", end="", flush=True)
+        try:
+            for done, job in enumerate(as_completed(jobs), start=1):
+                job.result()
+                print(f"\r  {done}/{len(jobs)} files", end="", flush=True)
+        except BaseException:
+            # Leaving the pool waits for every queued download, so a failure or Ctrl-C drops them first.
+            pool.shutdown(cancel_futures=True)
+            raise
     print()
 
 
