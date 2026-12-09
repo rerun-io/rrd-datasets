@@ -25,7 +25,7 @@ The conversion does not redistribute the source dataset: it downloads it at runt
 
 ## Converted Recordings
 
-The converted recordings of the whole dataset are in the `libero` folder of a public bucket at `https://public.rrd.store`.
+The converted recordings of the whole LIBERO dataset are hosted on a public bucket.
 They are built from source revision [`f13aa24a`](https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/tree/f13aa24a3da8c43c7225569f28c562979fa0e35a), dated 2025-05-18, with rerun-sdk 0.37.0.
 The bucket's [README](https://public.rrd.store/libero/README.md) lists the files and their licenses.
 

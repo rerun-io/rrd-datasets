@@ -57,13 +57,13 @@ npx skills experimental_install
 
 Currently supported datasets:
 
-| Dataset                                     | Domain                        | Input    | Converted recordings                                                        | Status |
-| ------------------------------------------- | ----------------------------- | -------- | --------------------------------------------------------------------------- | ------ |
-| [ABC-130k](examples/abc-130k)               | Bi-manual arm                 | MCAP     | [`HF bucket: abc-130k`](https://huggingface.co/buckets/rerun/abc-130k)      | ✅     |
-| [HIW-500](examples/hiw-500)                 | Humanoid                      | MCAP     | [`HF bucket: hiw-500`](https://huggingface.co/buckets/rerun/hiw-500)        | ✅     |
-| [LIBERO](examples/libero)                   | (Sim) single arm manipulation | HDF5     | [`libero via public.rrd.store`](examples/libero#converted-recordings)       | ✅     |
-| [MolmoAct2-BimanualYAM](examples/molmoact2) | Bi-manual arm                 | LeRobot3 | [`molmoact2 via public.rrd.store`](examples/molmoact2#converted-recordings) | ✅     |
-| _More to come_                              |                               |          |                                                                             |        |
+| Dataset                                     | Domain                        | Input    | Converted recordings                                                                  |
+| ------------------------------------------- | ----------------------------- | -------- | ------------------------------------------------------------------------------------- |
+| [ABC-130k](examples/abc-130k)               | Bi-manual arm                 | MCAP     | [`HF bucket: abc-130k`](https://huggingface.co/buckets/rerun/abc-130k)                |
+| [HIW-500](examples/hiw-500)                 | Humanoid                      | MCAP     | [`HF bucket: hiw-500`](https://huggingface.co/buckets/rerun/hiw-500)                  |
+| [LIBERO](examples/libero)                   | (Sim) single arm manipulation | HDF5     | [`libero via public.rrd.store`](examples/libero/README.md#converted-recordings)       |
+| [MolmoAct2-BimanualYAM](examples/molmoact2) | Bi-manual arm                 | LeRobot3 | [`molmoact2 via public.rrd.store`](examples/molmoact2/README.md#converted-recordings) |
+| _More to come_                              |                               |          |                                                                                       |
 
 ## Repository structure
 

@@ -29,8 +29,8 @@ The final pass covers what depends on the whole: the opening paragraph names the
 Publication puts the recordings and their `manifest.parquet` in the `[dataset]` folder of `https://public.rrd.store`, and adds `rrd_samples.txt` beside the README.
 It happens outside this repository, so write the section only once the folder exists.
 Then also add the dataset to the `rrd-datasets-download` skill: the dataset question in its `SKILL.md`, and the manifest columns at the end of its `references/rclone.md`.
-The root README table has the columns Dataset, Domain, Input, Converted recordings, and Status.
-The Converted recordings cell links to the example's section, as in ``[`libero via public.rrd.store`](examples/libero#converted-recordings)``.
+The root README table has the columns Dataset, Domain, Input, and Converted recordings.
+The Converted recordings cell links to the example's section, as in ``[`libero via public.rrd.store`](examples/libero/README.md#converted-recordings)``.
 
 ## How to fill it
 
@@ -106,7 +106,7 @@ The conversion does not redistribute the source dataset: it downloads it at runt
 
 ## Converted Recordings
 
-The converted recordings of the whole dataset are in the `[dataset]` folder of a public bucket at `https://public.rrd.store`.
+The converted recordings of the whole [Dataset Name] dataset are hosted on a public bucket.
 They are built from source revision [`[short sha]`](https://huggingface.co/datasets/[org/repo]/tree/[full sha]), dated [YYYY-MM-DD], with rerun-sdk [version].
 The bucket's [README](https://public.rrd.store/[dataset]/README.md) lists the files and their licenses.
 

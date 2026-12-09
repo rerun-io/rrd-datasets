@@ -32,7 +32,7 @@ The conversion does not redistribute the source dataset: it downloads it at runt
 
 ## Converted Recordings
 
-The converted recordings of the whole dataset are in the `molmoact2` folder of a public bucket at `https://public.rrd.store`.
+The converted recordings of the whole MolmoAct2-BimanualYAM dataset are hosted on a public bucket.
 They are built from source revision [`e9f21ae1`](https://huggingface.co/datasets/allenai/MolmoAct2-BimanualYAM-Dataset/tree/e9f21ae15074330839f2ac25ed4b49d76dfa1f9c), dated 2026-06-11, with rerun-sdk 0.38.1.
 The bucket's [README](https://public.rrd.store/molmoact2/README.md) lists the files and their licenses.
 
