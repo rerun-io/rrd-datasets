@@ -60,7 +60,7 @@ wanted = pc.and_(pc.equal(manifest["suite"], "libero_10"), pc.equal(manifest["la
 wanted = pc.equal(manifest["task"], "spell out CVPR")
 ```
 
-The manifest lists only recording files, so add the README and the license files (for MolmoAct2, `LICENSE-YAM` instead of `NOTICE`).
+The manifest lists only the recordings and the blueprint, so add the README and the license files (for MolmoAct2, `LICENSE-YAM` instead of `NOTICE`).
 For the whole dataset, add `manifest.parquet` as well:
 
 ```bash

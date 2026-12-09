@@ -28,7 +28,7 @@ Mapping to Rerun, More about Layers, and Rerun APIs demonstrated grow by one ent
 The final pass covers what depends on the whole: the opening paragraph names the layer set, and the Converted Recordings section exists only after publication.
 Publication puts the recordings and their `manifest.parquet` in the `[dataset]` folder of `https://public.rrd.store`, and adds `rrd_samples.txt` beside the README.
 It happens outside this repository, so write the section only once the folder exists.
-Then also add the dataset to the `rrd-datasets-download` skill: the dataset question in its `SKILL.md`, and the manifest columns at the end of its `references/rclone.md`.
+Then also add the dataset to the `rrd-datasets-download` skill: the description and the dataset question in its `SKILL.md`, and the time table and the manifest columns in its `references/rclone.md`.
 The root README table has the columns Dataset, Domain, Input, and Converted recordings.
 The Converted recordings cell links to the example's section, as in ``[`libero via public.rrd.store`](examples/libero/README.md#converted-recordings)``.
 
