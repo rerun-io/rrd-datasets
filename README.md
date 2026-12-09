@@ -10,7 +10,7 @@ Open datasets are an important part of that process, but they often arrive in di
 Using them effectively can require substantial dataset-specific work before they are ready to feed into training pipelines.
 
 This repository provides examples for converting open-source datasets into the [Rerun file format (`.rrd`)](https://rerun.io/docs/concepts/logging-and-ingestion/rrd-format), making them easier to inspect, combine, and use in training workflows.
-Converted datasets are published on Hugging Face and in a public bucket at `https://public.rrd.store`, with more to come.
+Converted datasets are shared via public buckets, with more to come.
 
 Already using `.rrd`? You're in the right place.
 
