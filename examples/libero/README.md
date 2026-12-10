@@ -29,14 +29,15 @@ The converted recordings of the whole LIBERO dataset are hosted on a public buck
 They are built from source revision [`f13aa24a`](https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/tree/f13aa24a3da8c43c7225569f28c562979fa0e35a), dated 2025-05-18, with rerun-sdk 0.37.0.
 The bucket's [README](https://public.rrd.store/libero/README.md) lists the files and their licenses.
 
-To download the sample set, the five sample task files (250 demos, 1.55 GB), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following.
-It downloads the samples into `rrds/libero/`:
+To download the sample set, the five sample task files (250 demos, 1.55 GB), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following from the repository root.
+It downloads the samples into `rrds/libero/` and needs [rclone installed](https://rclone.org/install/):
 
 ```bash
-pixi run -e libero download-rrd-samples
+rclone copy :http:libero rrds/libero --http-url https://public.rrd.store --files-from examples/libero/rrd_samples.txt --no-traverse --transfers 32 --progress
 ```
 
-Note that the download replaces any recordings already there.
+If a listed file already exists in `rrds/libero/` but differs from the bucket copy, for example a recording you converted yourself, the command overwrites it.
+Files that already match are skipped, so running the command again resumes an interrupted download.
 Once you have samples ready, you can skip steps 1 and 2 of [Local Runs](#local-runs) and go to [View](#3-view).
 
 To download other samples, or to copy the whole dataset into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.

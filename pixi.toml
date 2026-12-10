@@ -386,11 +386,6 @@ cmd = "python -m libero.download"
 cwd = "examples/libero"
 description = "Download the dataset's sample files"
 
-[feature.libero-tasks.tasks.download-rrd-samples]
-cmd = "python -m rrd_datasets_common.public_bucket libero rrd_samples.txt"
-cwd = "examples/libero"
-description = "Download the dataset's converted sample recordings"
-
 [feature.libero-tasks.tasks.convert]
 cmd = "python -m libero.convert"
 cwd = "examples/libero"
@@ -477,11 +472,6 @@ HF_BUCKET = "${HF_BUCKET:-molmoact2}"
 cmd = "python -m molmoact2.download"
 cwd = "examples/molmoact2"
 description = "Download the dataset's metadata and sample file groups"
-
-[feature.molmoact2-tasks.tasks.download-rrd-samples]
-cmd = "python -m rrd_datasets_common.public_bucket molmoact2 rrd_samples.txt"
-cwd = "examples/molmoact2"
-description = "Download the dataset's converted sample recordings"
 
 [feature.molmoact2-tasks.tasks.convert-base]
 cmd = "python -m molmoact2.base_layer"

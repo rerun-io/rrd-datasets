@@ -107,7 +107,7 @@ pixi run -e abc convert
 pixi run -e <env> <stage>      # blueprint, register, …
 ```
 
-To start from the converted recordings, run `pixi run -e libero download-rrd-samples` for the LIBERO sample set (MolmoAct2 has the same task).
+To start from the converted recordings, download a sample set with the rclone command in the example's README, such as [LIBERO](examples/libero/README.md#converted-recordings).
 For a whole dataset or any part of it, ask your coding agent to use the `rrd-datasets-download` skill.
 
 The examples intentionally favor readable conversion code over abstraction.

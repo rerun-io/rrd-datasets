@@ -1,4 +1,4 @@
-# The files `download-rrd-samples` downloads, as paths in the molmoact2 folder of https://public.rrd.store
+# The sample set, as paths in the molmoact2 folder of https://public.rrd.store
 README.md
 LICENSE
 LICENSE-YAM

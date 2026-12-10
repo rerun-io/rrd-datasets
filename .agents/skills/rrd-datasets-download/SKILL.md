@@ -20,7 +20,6 @@ Copy nothing before the user confirms the size and time in step 3.
 ## 1. Ask what to copy
 
 Ask which dataset, LIBERO or MolmoAct2, and which scope: the sample set, a part such as a suite, a task or some layers, or the whole dataset.
-For the sample set into `rrds/<folder>/`, suggest `pixi run -e <environment> download-rrd-samples` instead, which needs no rclone.
 
 For a part, download the manifest and look up the values the request names, such as the distinct `task` values.
 The column tables are at the end of `references/rclone.md`.

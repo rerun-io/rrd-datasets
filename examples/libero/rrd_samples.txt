@@ -1,4 +1,4 @@
-# The files `download-rrd-samples` downloads, as paths in the libero folder of https://public.rrd.store
+# The sample set, as paths in the libero folder of https://public.rrd.store
 README.md
 LICENSE
 NOTICE

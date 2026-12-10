@@ -9,9 +9,8 @@ description = "Tools shared by the rrd-datasets examples."
 authors = [{ name = "Rerun.io", email = "opensource@rerun.io" }]
 license = "MIT OR Apache-2.0"
 dependencies = [
-    # hf_repo and public_bucket only; the cloud modules keep their heavier deps behind the extra.
+    # hf_repo only; the cloud modules keep their heavier deps behind the extra.
     "huggingface_hub>=1,<2",
-    "httpx>=0.27,<1",
 ]
 
 [project.optional-dependencies]

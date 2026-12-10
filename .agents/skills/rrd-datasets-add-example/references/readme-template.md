@@ -110,14 +110,15 @@ The converted recordings of the whole [Dataset Name] dataset are hosted on a pub
 They are built from source revision [`[short sha]`](https://huggingface.co/datasets/[org/repo]/tree/[full sha]), dated [YYYY-MM-DD], with rerun-sdk [version].
 The bucket's [README](https://public.rrd.store/[dataset]/README.md) lists the files and their licenses.
 
-To download the sample set, the [N] sample [unit]s ([N] [episode]s, [size]), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following.
-It downloads the samples into `rrds/[dataset]/`:
+To download the sample set, the [N] sample [unit]s ([N] [episode]s, [size]), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following from the repository root.
+It downloads the samples into `rrds/[dataset]/` and needs [rclone installed](https://rclone.org/install/):
 
 ```bash
-pixi run -e [env] download-rrd-samples
+rclone copy :http:[dataset] rrds/[dataset] --http-url https://public.rrd.store --files-from examples/[dataset]/rrd_samples.txt --no-traverse --transfers 32 --progress
 ```
 
-Note that the download replaces any recordings already there.
+If a listed file already exists in `rrds/[dataset]/` but differs from the bucket copy, for example a recording you converted yourself, the command overwrites it.
+Files that already match are skipped, so running the command again resumes an interrupted download.
 Once you have samples ready, you can skip steps 1 and 2 of [Local Runs](#local-runs) and go to [View](#3-view).
 
 To download other samples, or to copy the whole dataset into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
