@@ -15,6 +15,7 @@ It asks the user what to copy and where, then runs the commands in `references/r
 People without a coding agent follow that file by hand, so read it first.
 
 Run every command from the repository root.
+If `rclone version` fails, point the user to https://rclone.org/install/ and wait until rclone is installed.
 Copy nothing before the user confirms the size and time in step 3.
 
 ## 1. Ask what to copy
@@ -30,8 +31,8 @@ When a request matches several values or none, show the candidates and let the u
 
 - A local folder: suggest `rrds/<folder>/`, where the example's View and Local Catalog steps read the files.
   Keep the `base` layer in any layer selection, since the register task finds episodes by it.
-- A bucket: run `pixi exec rclone listremotes` to show the user's rclone remotes, then ask for the bucket and prefix, such as `my-s3:my-bucket/molmoact2`.
-  When the user has no remote, point them to `pixi exec rclone config` and https://rclone.org/docs/ to set one up themselves.
+- A bucket: run `rclone listremotes` to show the user's rclone remotes, then ask for the bucket and prefix, such as `my-s3:my-bucket/molmoact2`.
+  When the user has no remote, point them to `rclone config` and https://rclone.org/docs/ to set one up themselves.
   The bucket must already exist, since the copy does not create it.
   Never ask for keys, and never read the rclone config file.
 
@@ -44,7 +45,7 @@ Wait for the user's go.
 ## 4. Copy
 
 The command in `references/rclone.md` is written for an S3-compatible bucket or a local folder.
-For another kind of bucket, add the matching flags for that provider, which `pixi exec rclone help flags <backend>` lists.
+For another kind of bucket, add the matching flags for that provider, which `rclone help flags <backend>` lists.
 For example, a GCS bucket with no rclone remote works as `:gcs:<bucket>/<prefix>` with `--gcs-env-auth --gcs-no-check-bucket --gcs-bucket-policy-only`, after the user runs `gcloud auth application-default login`.
 
 Run a copy that ends within a few minutes yourself.

@@ -2,7 +2,7 @@
 
 These steps copy converted recordings from the public bucket at `https://public.rrd.store` to a local folder or to your own bucket.
 Run the commands from the repository root.
-`pixi exec rclone` runs rclone without installing it, and an installed `rclone` works the same.
+The rclone commands need [rclone installed](https://rclone.org/install/).
 
 The commands copy LIBERO.
 For MolmoAct2, write `molmoact2` where they say `libero`, and use the `molmo` pixi environment.
@@ -10,7 +10,7 @@ For MolmoAct2, write `molmoact2` where they say `libero`, and use the `molmo` pi
 ## 1. Pick a destination
 
 - A local folder, such as `rrds/libero`, where the example's View and Local Catalog steps read the files.
-- Your own bucket, through an rclone remote you set up with `pixi exec rclone config` (see the [rclone docs](https://rclone.org/docs/)).
+- Your own bucket, through an rclone remote you set up with `rclone config` (see the [rclone docs](https://rclone.org/docs/)).
   Write it as `<remote>:<bucket>/<prefix>`, such as `my-s3:my-bucket/libero`.
 
 ## 2. Write the file list
@@ -87,7 +87,7 @@ The destination's provider may bill storage and one write request per file, and 
 ## 4. Copy
 
 ```bash
-pixi exec rclone copy :http:libero <destination> --http-url https://public.rrd.store \
+rclone copy :http:libero <destination> --http-url https://public.rrd.store \
   --files-from rrds/files.txt --no-traverse --size-only --s3-no-check-bucket \
   --transfers 32 --progress
 ```
