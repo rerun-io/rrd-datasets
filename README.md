@@ -10,7 +10,7 @@ Open datasets are an important part of that process, but they often arrive in di
 Using them effectively can require substantial dataset-specific work before they are ready to feed into training pipelines.
 
 This repository provides examples for converting open-source datasets into the [Rerun file format (`.rrd`)](https://rerun.io/docs/concepts/logging-and-ingestion/rrd-format), making them easier to inspect, combine, and use in training workflows.
-Converted datasets are published on Hugging Face, with more to come.
+Converted datasets are shared via public buckets, with more to come.
 
 Already using `.rrd`? You're in the right place.
 
@@ -39,8 +39,15 @@ Run `pixi task list` to see all available tasks.
 
 ### Agent Skills
 
-This repository was built using [Rerun's agent skills](https://github.com/rerun-io/rerun/tree/main/skills).
-The set used is listed in [`skills-lock.json`](skills-lock.json); install them with:
+This repository has two agent skills of its own, in [`.agents/skills/`](.agents/skills):
+
+- [`rrd-datasets-download`](.agents/skills/rrd-datasets-download/SKILL.md) copies converted recordings from `public.rrd.store` to a local folder or to your own bucket.
+- [`rrd-datasets-add-example`](.agents/skills/rrd-datasets-add-example/SKILL.md) adds a new dataset example that follows this repository's conventions.
+
+If your agent does not load skills from `.agents/skills/` by itself, point it at the skill's `SKILL.md`.
+
+The examples were built with [Rerun's agent skills](https://github.com/rerun-io/rerun/tree/main/skills), which `rrd-datasets-add-example` also uses.
+The set is listed in [`skills-lock.json`](skills-lock.json); install it with:
 
 ```bash
 npx skills experimental_install
@@ -50,13 +57,13 @@ npx skills experimental_install
 
 Currently supported datasets:
 
-| Dataset                                     | Domain                        | Input    | Rerun HF bucket                                                     | Status |
-| ------------------------------------------- | ----------------------------- | -------- | ------------------------------------------------------------------- | ------ |
-| [ABC-130k](examples/abc-130k)               | Bi-manual arm                 | MCAP     | [`rerun/abc-130k`](https://huggingface.co/buckets/rerun/abc-130k)   | ✅     |
-| [HIW-500](examples/hiw-500)                 | Humanoid                      | MCAP     | [`rerun/hiw-500`](https://huggingface.co/buckets/rerun/hiw-500)     | ✅     |
-| [LIBERO](examples/libero)                   | (Sim) single arm manipulation | HDF5     | [`rerun/libero`](https://huggingface.co/buckets/rerun/libero)       | ✅     |
-| [MolmoAct2-BimanualYAM](examples/molmoact2) | Bi-manual arm                 | LeRobot3 | [`rerun/molmoact2`](https://huggingface.co/buckets/rerun/molmoact2) | ✅     |
-| _More to come_                              |                               |          |                                                                     |        |
+| Dataset                                     | Domain                        | Input    | Converted recordings                                                                  |
+| ------------------------------------------- | ----------------------------- | -------- | ------------------------------------------------------------------------------------- |
+| [ABC-130k](examples/abc-130k)               | Bi-manual arm                 | MCAP     | [`HF bucket: abc-130k`](https://huggingface.co/buckets/rerun/abc-130k)                |
+| [HIW-500](examples/hiw-500)                 | Humanoid                      | MCAP     | [`HF bucket: hiw-500`](https://huggingface.co/buckets/rerun/hiw-500)                  |
+| [LIBERO](examples/libero)                   | (Sim) single arm manipulation | HDF5     | [`libero via public.rrd.store`](examples/libero/README.md#converted-recordings)       |
+| [MolmoAct2-BimanualYAM](examples/molmoact2) | Bi-manual arm                 | LeRobot3 | [`molmoact2 via public.rrd.store`](examples/molmoact2/README.md#converted-recordings) |
+| _More to come_                              |                               |          |                                                                                       |
 
 ## Repository structure
 
@@ -79,13 +86,14 @@ It registers its pixi tasks in `pixi.toml` and generates its default blueprint u
 
 ## How it works
 
-Each example follows the same pipeline:
+Each example follows the same pipeline.
+If you only need the data, skip the conversion: download the converted recordings and start at the Viewer.
 
     📥 Download a sample of the source dataset
           ↓
     🔄 Convert it to .rrd and generate a blueprint
           ↓
-    👀 Inspect the recordings in the Rerun Viewer
+    👀 Inspect the recordings in the Rerun Viewer   ← 📦 or start here with the converted recordings
           ↓
     🗄️ Serve the recordings and register them to a catalog
           ↓
@@ -98,6 +106,9 @@ pixi run -e abc download
 pixi run -e abc convert
 pixi run -e <env> <stage>      # blueprint, register, …
 ```
+
+To start from the converted recordings, download a sample set with the rclone command in the example's README, such as [LIBERO](examples/libero/README.md#converted-recordings).
+For a whole dataset or any part of it, ask your coding agent to use the `rrd-datasets-download` skill.
 
 The examples intentionally favor readable conversion code over abstraction.
 

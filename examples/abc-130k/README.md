@@ -20,8 +20,7 @@ The [Modal](https://modal.com/)-based [remote version](#remote-convert-example-o
 - **Subset used**: the local demo runs on five sample episodes (~900 MB) — the representative episodes from [observations.md](observations.md#example-episodes), spanning five tasks; the Modal job converts the full dataset.
 - **Access**: gated — accept the terms on Hugging Face, then authenticate (`pixi run -e abc hf auth login`, or set `$HF_TOKEN`).
 
-This example does not redistribute the dataset.
-Data is downloaded at runtime from the original Hugging Face repo.
+The conversion does not redistribute the source dataset: it downloads it at runtime from the original Hugging Face repo.
 
 ### Converted `.rrd` Dataset
 

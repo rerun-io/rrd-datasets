@@ -4,8 +4,6 @@
 This example converts each episode into four Rerun recordings (`.rrd`).
 One recording corresponds to one layer: the episode as recorded, the two posed arms, the three cameras placed in the scene, and the source's statistics of the episode.
 
-**Status: incubating.** The conversion works end to end, but the converted dataset is not published yet.
-
 Below is the viewer showing a converted episode with the default blueprint.
 
 ![MolmoAct2 in the Rerun viewer](screenshot.png)
@@ -30,13 +28,27 @@ The [Modal](https://modal.com/)-based [remote version](#remote-convert-example-o
   The Modal job supports the full dataset conversion with options to filter or limit file groups.
 - **Access**: public, not gated.
 
-This example does not redistribute the dataset.
-Data is downloaded at runtime from the original Hugging Face repo.
+The conversion does not redistribute the source dataset: it downloads it at runtime from the original Hugging Face repo.
 
-### Converted `.rrd` Dataset
+## Converted Recordings
 
-Converted recordings are published at [`rerun/molmoact2`](https://huggingface.co/buckets/rerun/molmoact2) — download them directly if you only want the `.rrd` data.
+The converted recordings of the whole MolmoAct2-BimanualYAM dataset are hosted on a public bucket.
 They are built from source revision [`e9f21ae1`](https://huggingface.co/datasets/allenai/MolmoAct2-BimanualYAM-Dataset/tree/e9f21ae15074330839f2ac25ed4b49d76dfa1f9c), dated 2026-06-11, with rerun-sdk 0.38.1.
+The bucket's [README](https://public.rrd.store/molmoact2/README.md) lists the files and their licenses.
+
+To download the sample set, the three sample file groups (19 episodes, 1.11 GB), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following from the repository root.
+It downloads the samples into `rrds/molmoact2/` and needs [rclone installed](https://rclone.org/install/):
+
+```bash
+rclone copy :http:molmoact2 rrds/molmoact2 --http-url https://public.rrd.store --files-from examples/molmoact2/rrd_samples.txt --no-traverse --transfers 32 --progress
+```
+
+If a listed file already exists in `rrds/molmoact2/` but differs from the bucket copy, for example a recording you converted yourself, the command overwrites it.
+Files that already match are skipped, so running the command again resumes an interrupted download.
+Once you have samples ready, you can skip steps 1 and 2 of [Local Runs](#local-runs) and go to [View](#3-view).
+
+To download other samples, or to copy the whole dataset into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
+Without a coding agent, follow its [rclone steps](../../.agents/skills/rrd-datasets-download/references/rclone.md).
 
 ## Local Runs
 

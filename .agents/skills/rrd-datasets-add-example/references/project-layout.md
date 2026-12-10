@@ -55,7 +55,8 @@ examples/
         tests/
 packages/
     rrd_datasets_common/    utilities shared by the datasets: path helpers,
-                            HuggingFace repo access, storage backends, Modal image and jobs
+                            HuggingFace repo access, storage backends, Modal image and jobs,
+                            downloads from the public bucket
         tests/              the pin test and the shared-utility tests
 ```
 
@@ -113,6 +114,7 @@ The environment flag picks which example they run on (`-e hiw`, `-e libero`).
 | `upload-asset`     | Copies the shared assets into the bucket.                                                                        |
 
 A task exists only where the dataset needs it.
+Published recordings have no task: the README's Converted Recordings section gives the rclone command that downloads them.
 abc-130k has no shared asset and so no `upload-asset`, and it adds a `demo` task of its own.
 hiw-500 and libero also have one task per layer, named `convert-[layer]`.
 
