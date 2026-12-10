@@ -25,6 +25,8 @@ cp examples/libero/rrd_samples.txt rrds/files.txt
 ```
 
 For the whole dataset or a part of it, download the manifest, which lists every recording file with its size and episode properties (see [Manifest columns](#manifest-columns)).
+The script below is an example to adapt for each request.
+A script that covers every dataset would need its own filter syntax for different columns and kinds of filters (equality, ranges, text).
 Edit the `wanted` line to pick files, and the script prints their count and size:
 
 ```bash
