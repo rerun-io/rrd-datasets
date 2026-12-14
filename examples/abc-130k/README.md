@@ -1,6 +1,6 @@
 # ABC-130k
 
-[XDOF/ABC-130k](https://huggingface.co/datasets/XDOF/ABC-130k) is a large open-source bi-manual teleoperation dataset: 130k episodes across 197 household manipulation tasks, recorded as MCAP.
+[XDOF/ABC-130k](https://huggingface.co/datasets/XDOF/ABC-130k) is a large open-source bi-manual teleoperation dataset: 130k episodes across 197 tabletop manipulation tasks, recorded as MCAP.
 This example converts each episode MCAP into a Rerun recording (`.rrd`).
 The [default blueprint](#3-view) arranges a converted episode across three rows.
 Below is the viewer displaying a sample episode.
