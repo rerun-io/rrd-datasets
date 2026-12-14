@@ -22,10 +22,34 @@ The [Modal](https://modal.com/)-based [remote version](#remote-convert-example-o
 
 The conversion does not redistribute the source dataset: it downloads it at runtime from the original Hugging Face repo.
 
-### Converted `.rrd` Dataset
+## Converted Recordings
 
-Converted recordings are published at [`rerun/abc-130k`](https://huggingface.co/buckets/rerun/abc-130k) — download them directly if you only want the `.rrd` data.
-They are built from source revision [`29136bc9`](https://huggingface.co/datasets/XDOF/ABC-130k/tree/29136bc9b9e38d320b00ffcddbbe4cd0e3278c58), dated 2026-07-02, with rerun-sdk 0.34.1.
+The converted recordings of the whole ABC-130k dataset are hosted on a public bucket.
+They are built from source revision [`29136bc9`](https://huggingface.co/datasets/XDOF/ABC-130k/tree/29136bc9b9e38d320b00ffcddbbe4cd0e3278c58), dated 2026-07-02, with rerun-sdk 0.37.0.
+The bucket's [README](https://public.rrd.store/abc-130k/README.md) lists the files and their licenses.
+
+> **Note:** The code in this example is valid, but the shared recordings were not converted with it, so they are not exactly the same as what it writes.
+> They come from a later version of the converter, which splits each episode into the layers the bucket's README describes.
+
+To download the sample set, the five sample episodes (2.12 GB), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following from the repository root.
+It downloads the samples into `rrds/abc-130k/` and needs [rclone installed](https://rclone.org/install/):
+
+```bash
+rclone copy :http:abc-130k rrds/abc-130k --http-url https://public.rrd.store --files-from examples/abc-130k/rrd_samples.txt --no-traverse --transfers 32 --progress
+```
+
+If a listed file already exists in `rrds/abc-130k/` but differs from the bucket copy, for example a recording you converted yourself, the command overwrites it.
+Files that already match are skipped, so running the command again resumes an interrupted download.
+
+The [View](#3-view) and [Local Catalog](#4-local-catalog) steps below are written for this example's own output.
+To view a downloaded sample, open all its layers with the bucket's blueprint:
+
+```bash
+pixi run -e abc rerun rrds/abc-130k/*/<id>.rrd rrds/abc-130k/blueprints/default.rbl
+```
+
+To download other samples, or to copy the whole dataset into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
+Without a coding agent, follow its [rclone steps](../../.agents/skills/rrd-datasets-download/references/rclone.md).
 
 ## Local Runs
 
@@ -60,8 +84,6 @@ To re-encode instead, run `pixi run -e abc python -m abc_130k.convert` directly.
 It re-encodes the camera video to H.264 with a fixed config: keyframe interval (GOP) 60 for finer seeking (source's GOP is ~250), and 1920x1200 cameras downscaled to 640x400 (aspect-preserving).
 The camera intrinsic parameters are updated accordingly.
 `--crf` tunes quality (default 23).
-
-The rrd dataset published at [`rerun/abc-130k`](https://huggingface.co/buckets/rerun/abc-130k) is a re-encoded version.
 
 > **Note:** the re-encode is CPU-heavy. It takes minutes per episode (versus seconds for a plain pass-through).
 > This project does not use GPU acceleration.
