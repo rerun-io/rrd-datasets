@@ -10,7 +10,6 @@ Everything the dataset owns sits under one prefix, split by kind:
 
 The backend and bucket come from `rrd_datasets_common.storage` (`STORAGE_BACKEND`,
 `S3_BUCKET` / `HF_BUCKET`, …); only the layout under the prefix is this dataset's own.
-The `hiw` pixi environments default the backend to `hf` and the bucket to `hiw-500`.
 """
 
 from __future__ import annotations

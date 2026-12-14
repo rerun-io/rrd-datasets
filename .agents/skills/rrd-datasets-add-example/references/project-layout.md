@@ -167,7 +167,7 @@ On s3 that prefix is `s3://<bucket>/[dataset]/`, and on an HF bucket the dataset
 The dataset defines only what goes below it: the layer directories, `assets/`, and `blueprints/`.
 A dataset can have several blueprints, and `register` installs `default.rbl` as the dataset's own.
 
-The backend and the bucket come from environment variables (`STORAGE_BACKEND`, then `HF_NAMESPACE` and `HF_BUCKET`, or `S3_BUCKET` and `S3_REGION`).
+The backend and the bucket come from environment variables (`STORAGE_BACKEND`, `s3` by default, then `S3_BUCKET` and `S3_REGION`, or `HF_NAMESPACE` and `HF_BUCKET`).
 The code holds placeholders for them.
 No account name and no credential goes into the repo.
 

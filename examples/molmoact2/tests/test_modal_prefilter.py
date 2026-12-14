@@ -14,7 +14,8 @@ from molmoact2.layers import LAYERS
 from rrd_datasets_common.hf_bucket import HF_S3_KEYS
 from rrd_datasets_common.paths import layer_relpath
 
-# Importing the launcher builds Modal objects, which read the HF token and the HF S3 credentials.
+# Importing the launcher builds Modal objects, which read the HF token, and the HF S3 credentials when
+# `STORAGE_BACKEND=hf`.
 # The values are never used.
 os.environ.setdefault("HF_TOKEN", "unit-test-token")
 for _key in HF_S3_KEYS:

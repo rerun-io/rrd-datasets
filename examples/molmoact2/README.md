@@ -176,25 +176,22 @@ Pick `.pixi/envs/molmo/bin/python` as their kernel, which includes the notebook 
 The steps above run locally on the downloaded sample files.
 The following steps convert the full dataset on cloud workers.
 
-### 1. Prerequisite: storage backend
+### 1. Prerequisite: S3 storage
 
-Set the env vars for your storage backend in the shell, or edit the defaults in
-[`rrd_datasets_common/storage.py`](../../packages/rrd_datasets_common/rrd_datasets_common/storage.py).
-The dataset's own layout under the bucket lives in [`storage.py`](molmoact2/storage.py):
+Converted RRDs are written to an S3 bucket with [`boto3`](https://docs.aws.amazon.com/boto3/latest/), and AWS access uses [Modal's OIDC](https://modal.com/docs/guide/oidc-integration) identity exchanged for temporary credentials (no keys stored).
+Set the env vars below, or edit the placeholders in [`rrd_datasets_common/storage.py`](../../packages/rrd_datasets_common/rrd_datasets_common/storage.py) and [`rrd_datasets_common/modal_jobs/store.py`](../../packages/rrd_datasets_common/rrd_datasets_common/modal_jobs/store.py) (role ARN).
+The dataset's own layout under `s3://<bucket>/molmoact2/` lives in [`storage.py`](molmoact2/storage.py):
 
-| Env var                                           | Backend | What it is                                                              |
-| ------------------------------------------------- | ------- | ----------------------------------------------------------------------- |
-| `STORAGE_BACKEND`                                 | both    | Which bucket kind, `hf` or `s3`, `hf` in the `molmo` environments       |
-| `HF_NAMESPACE`                                    | hf      | The user or org that owns the bucket, set this one                      |
-| `HF_BUCKET`                                       | hf      | Bucket the RRDs are written to, `molmoact2` by default, create it first |
-| `HF_BUCKET_ACCESS_KEY_ID` / `…_SECRET_ACCESS_KEY` | hf      | The HF S3 credentials                                                   |
+| Env var        | What it is                                                              |
+| -------------- | ----------------------------------------------------------------------- |
+| `S3_BUCKET`    | Bucket the RRDs are written to                                          |
+| `S3_REGION`    | Bucket region (workers run in the same region)                          |
+| `AWS_ROLE_ARN` | IAM role that trusts Modal's OIDC issuer and can read/write that bucket |
 
-This example converts to a [Hugging Face Storage Bucket](https://huggingface.co/docs/hub/main/en/storage-buckets-s3) behind its S3-compatible gateway.
-Access uses [HF S3 credentials](https://huggingface.co/docs/hub/storage-buckets-s3#generating-s3-credentials), generated from a fine-grained HF token scoped to the bucket.
-The launcher passes them to the workers as a per-run secret.
+The values committed in the repo are placeholders.
 
 > [!Note]
-> To store in an AWS S3 bucket instead, `export STORAGE_BACKEND=s3` and follow the [S3 prerequisite in the ABC-130k example](../abc-130k/README.md#1-prerequisite-s3-storage).
+> To store in a Hugging Face bucket instead, `export STORAGE_BACKEND=hf` and set `HF_NAMESPACE`, `HF_BUCKET` and the [HF S3 credentials](https://huggingface.co/docs/hub/storage-buckets-s3#generating-s3-credentials) `HF_BUCKET_ACCESS_KEY_ID` and `HF_BUCKET_SECRET_ACCESS_KEY`.
 
 ### 2. Prerequisite: Modal setup
 
@@ -252,7 +249,7 @@ Every other layer derives from the base layer, so selecting any of them makes a 
 ### 4. Upload the blueprint
 
 `pixi run -e molmo blueprint` writes `blueprints/molmoact2/default.rbl`.
-To upload it to your bucket (`s3://<bucket>/blueprints/`), run:
+To upload it to your bucket (`s3://<bucket>/molmoact2/blueprints/`), run:
 
 ```bash
 pixi run -e molmo upload-blueprint
@@ -261,7 +258,7 @@ pixi run -e molmo upload-blueprint
 ### 5. Upload the arm model assets
 
 `pixi run -e molmo convert-urdf` writes the two arm models as `rrds/molmoact2/assets/urdf-model-{left,right}.rrd`.
-To upload them to your bucket (`s3://<bucket>/assets/`), run:
+To upload them to your bucket (`s3://<bucket>/molmoact2/assets/`), run:
 
 ```bash
 pixi run -e molmo upload-asset

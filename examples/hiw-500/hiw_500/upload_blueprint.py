@@ -1,7 +1,7 @@
 """
 Upload the HIW-500 blueprint (`.rbl`) to the storage bucket.
 
-This uploads `blueprints/hiw-500/default.rbl` to the dataset's HF bucket at `blueprints/default.rbl`.
+This uploads `blueprints/hiw-500/default.rbl` to `blueprints/default.rbl` under the dataset's bucket prefix.
 
 Run:  pixi run -e hiw blueprint         # (re)generate the default blueprint
       pixi run -e hiw upload-blueprint  # upload it
