@@ -5,7 +5,13 @@ Run the commands from the repository root.
 The rclone commands need [rclone installed](https://rclone.org/install/).
 
 The commands copy LIBERO.
-For MolmoAct2, write `molmoact2` where they say `libero`, and use the `molmo` pixi environment.
+For another dataset, write its folder name where they say `libero`, and use its pixi environment:
+
+| Dataset   | Folder      | Pixi environment | License files                |
+| --------- | ----------- | ---------------- | ---------------------------- |
+| HIW-500   | `hiw-500`   | `hiw`            | `LICENSE`, `LICENSE-UNITREE` |
+| LIBERO    | `libero`    | `libero`         | `LICENSE`, `NOTICE`          |
+| MolmoAct2 | `molmoact2` | `molmo`          | `LICENSE`, `LICENSE-YAM`     |
 
 ## 1. Pick a destination
 
@@ -62,7 +68,7 @@ wanted = pc.and_(pc.equal(manifest["suite"], "libero_10"), pc.equal(manifest["la
 wanted = pc.equal(manifest["task"], "spell out CVPR")
 ```
 
-The manifest lists only the recordings and the blueprint, so add the README and the license files (for MolmoAct2, `LICENSE-YAM` instead of `NOTICE`).
+The manifest lists only the recordings and the blueprint, so add the README and the dataset's license files from the table above.
 For the whole dataset, add `manifest.parquet` as well:
 
 ```bash
@@ -75,13 +81,13 @@ echo manifest.parquet >> rrds/files.txt  # whole dataset only
 rclone passes every byte through the machine it runs on, so a copy into a bucket downloads and uploads each file there.
 The time is about the total size divided by that machine's throughput:
 
-| Machine that runs rclone      | Throughput       | Whole LIBERO (47.2 GB) | Whole MolmoAct2 (2.42 TB) |
-| ----------------------------- | ---------------- | ---------------------- | ------------------------- |
-| Home connection, 100 Mbit/s   | 10 MB/s          | 80 minutes             | 3 days                    |
-| Office connection, 1 Gbit/s   | 100 MB/s         | 8 minutes              | 7 hours                   |
-| Cloud machine near the bucket | 300 MB/s or more | 3 minutes              | 2 hours                   |
+| Machine that runs rclone    | Throughput | Whole HIW-500 (12.2 TB) | Whole LIBERO (47.2 GB) | Whole MolmoAct2 (2.42 TB) |
+| --------------------------- | ---------- | ----------------------- | ---------------------- | ------------------------- |
+| Home connection, 100 Mbit/s | 10 MB/s    | 14 days                 | 80 minutes             | 3 days                    |
+| Office connection, 1 Gbit/s | 100 MB/s   | 34 hours                | 8 minutes              | 7 hours                   |
 
 To measure your throughput, copy the sample set first and read the average speed in rclone's summary.
+Measure on a cloud machine too: it is not always faster than an office connection.
 
 Downloads from `public.rrd.store` are free.
 The destination's provider may bill storage and one write request per file, and a cloud machine may bill the upload as outbound traffic.
@@ -118,6 +124,16 @@ Every manifest has one row per recording file, with these columns:
 | `layer`        | The file's layer, null for the assets and the blueprint                        |
 | `recording_id` | Episode id, such as `episode_00800` or `libero_goal/turn_on_the_stove__demo_0` |
 | `sample`       | Whether the file is in the example's `rrd_samples.txt`                         |
+
+The HIW-500 layers are `base`, `derived_archetypes`, `urdf`, `odom`, `cameras`, `ir` and `properties`.
+Some episodes lack the source data of `derived_archetypes`, `cameras` or `ir`, and have no file in that layer.
+Each episode has these properties:
+
+| Column         | Content                                              |
+| -------------- | ---------------------------------------------------- |
+| `task`         | Task, such as `sweep floor`                          |
+| `scene`        | Scene id from the episode's `info.json`, such as `7` |
+| `duration_sec` | Episode length in seconds                            |
 
 The LIBERO layers are `base`, `properties`, `urdf` and `cameras`, and each demo has these properties:
 

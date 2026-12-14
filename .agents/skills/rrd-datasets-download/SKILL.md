@@ -3,9 +3,9 @@ name: rrd-datasets-download
 description:
   "Copy converted Rerun recordings (.rrd) of the rrd-datasets examples from
   the public bucket at https://public.rrd.store to a local folder or to the
-  user's own bucket with rclone. Use when the user wants converted LIBERO or
-  MolmoAct2 recordings: the whole dataset, a part chosen by suite, task or
-  layer, or the sample set."
+  user's own bucket with rclone. Use when the user wants converted HIW-500,
+  LIBERO or MolmoAct2 recordings: the whole dataset, a part chosen by suite,
+  task or layer, or the sample set."
 ---
 
 # RRD Datasets: Download Recordings
@@ -20,7 +20,7 @@ Copy nothing before the user confirms the size and time in step 3.
 
 ## 1. Ask what to copy
 
-Ask which dataset, LIBERO or MolmoAct2, and which scope: the sample set, a part such as a suite, a task or some layers, or the whole dataset.
+Ask which dataset, HIW-500, LIBERO or MolmoAct2, and which scope: the sample set, a part such as a suite, a task or some layers, or the whole dataset.
 
 For a part, download the manifest and look up the values the request names, such as the distinct `task` values.
 The column tables are at the end of `references/rclone.md`.
