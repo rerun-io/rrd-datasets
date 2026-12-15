@@ -126,6 +126,10 @@ The pixi environment is `abc`, and the license files are `LICENSE` and `LICENSE-
 A whole copy takes days (see step 3).
 You can copy everything at once, or split it into several copies, for example one layer folder per copy.
 
+For a local copy, use `rrds/abc-130k-r2` as the destination, since the downloadable `.rrd` files differ from what the example writes to `rrds/abc-130k`.
+The example's View and Local Catalog steps do not apply to these recordings.
+View them with the command under Converted Recordings in `examples/abc-130k/README.md`.
+
 The layers are `base`, `annotation`, `joints`, `urdf` and `video_gop10_640x480`.
 Only the episodes with subtask labels have an `annotation` file.
 `video_gop10_640x480` is optional: it holds the three cameras re-encoded for viewing, at 640×480 with a keyframe every 10 frames.

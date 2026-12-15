@@ -32,20 +32,20 @@ The bucket's [README](https://public.rrd.store/abc-130k/README.md) lists the fil
 > They come from a later version of the converter, which splits each episode into the layers the bucket's README describes.
 
 To download the sample set, the five sample episodes (2.12 GB), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following from the repository root.
-It downloads the samples into `rrds/abc-130k/` and needs [rclone installed](https://rclone.org/install/):
+It downloads the samples into `rrds/abc-130k-r2/` and needs [rclone installed](https://rclone.org/install/).
+The folder is separate from `rrds/abc-130k/`, where this example writes its own conversions:
 
 ```bash
-rclone copy :http:abc-130k rrds/abc-130k --http-url https://public.rrd.store --files-from examples/abc-130k/rrd_samples.txt --no-traverse --transfers 32 --progress
+rclone copy :http:abc-130k rrds/abc-130k-r2 --http-url https://public.rrd.store --files-from examples/abc-130k/rrd_samples.txt --no-traverse --transfers 32 --progress
 ```
 
-If a listed file already exists in `rrds/abc-130k/` but differs from the bucket copy, for example a recording you converted yourself, the command overwrites it.
 Files that already match are skipped, so running the command again resumes an interrupted download.
 
 The [View](#3-view) and [Local Catalog](#4-local-catalog) steps below are written for this example's own output.
 To view a downloaded sample, open all its layers with the bucket's blueprint:
 
 ```bash
-pixi run -e abc rerun rrds/abc-130k/*/<id>.rrd rrds/abc-130k/blueprints/default.rbl
+pixi run -e abc rerun rrds/abc-130k-r2/*/<id>.rrd rrds/abc-130k-r2/blueprints/default.rbl
 ```
 
 To download other samples, or to copy the whole dataset into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
