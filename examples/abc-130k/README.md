@@ -29,7 +29,8 @@ They are built from source revision [`29136bc9`](https://huggingface.co/datasets
 The bucket's [README](https://public.rrd.store/abc-130k/README.md) lists the files and their licenses.
 
 > **Note:** The code in this example is valid, but the shared recordings were not converted with it, so they are not exactly the same as what it writes.
-> They come from a later version of the converter, which splits each episode into the layers the bucket's README describes.
+> They come from a later version of the converter that is not in this repository.
+> It splits each episode into the layers the bucket's README describes.
 
 To download the sample set, the five sample episodes (2.12 GB), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following from the repository root.
 It downloads the samples into `rrds/abc-130k-r2/` and needs [rclone installed](https://rclone.org/install/).
