@@ -43,10 +43,12 @@ rclone copy :http:abc-130k rrds/abc-130k-r2 --http-url https://public.rrd.store 
 Files that already match are skipped, so running the command again resumes an interrupted download.
 
 The [View](#3-view) and [Local Catalog](#4-local-catalog) steps below are written for this example's own output.
-To view a downloaded sample, open all its layers with the bucket's blueprint:
+To view a downloaded sample, open all its layers with the bucket's blueprint and the two arm models:
 
 ```bash
-pixi run -e abc rerun rrds/abc-130k-r2/*/<id>.rrd rrds/abc-130k-r2/blueprints/default.rbl
+pixi run -e abc rerun rrds/abc-130k-r2/*/<id>.rrd rrds/abc-130k-r2/blueprints/default.rbl \
+  --asset rrds/abc-130k-r2/assets/urdf-model-left.rrd \
+  --asset rrds/abc-130k-r2/assets/urdf-model-right.rrd
 ```
 
 To download other samples, or to copy the whole dataset into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
