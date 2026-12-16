@@ -42,7 +42,7 @@ rclone lsf rrd-store:datasets/libero
 The first `--include` matches the files that belong to every episode: the assets, the blueprint, and the README, license files and manifest at the top of the folder.
 Keep it in every filtered copy.
 
-Each dataset's section under [Datasets](#datasets) has patterns for its file names.
+The sections under [Datasets](#datasets) have patterns for the file names, where those name the task.
 In a pattern, `*` stands for any part of one folder or file name, and `**` for everything below a folder.
 The first folder in a pattern is the layer, so `/*/` matches every layer.
 Keep the `base` layer for a local copy: the register task finds episodes by it.
@@ -190,6 +190,7 @@ The pixi environment is `hiw`, and the license files are `LICENSE` and `LICENSE-
 
 The layers are `base`, `derived_archetypes`, `urdf`, `odom`, `cameras`, `ir` and `properties`.
 Some episodes have no `derived_archetypes`, `cameras` or `ir` file, because the source episode lacks that data.
+File names write the task with capitals and hyphens, so `sweep floor` is `Sweep-Floor`.
 
 Example filter:
 

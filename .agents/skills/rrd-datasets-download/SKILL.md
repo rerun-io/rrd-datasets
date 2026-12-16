@@ -4,8 +4,8 @@ description:
   "Copy converted Rerun recordings (.rrd) of the rrd-datasets examples from
   the public bucket at https://public.rrd.store to a local folder or to the
   user's own bucket with rclone. Use when the user wants converted
-  recordings: the whole dataset, a part chosen by suite, task or layer, or
-  the sample set."
+  recordings: the whole dataset, a part chosen by suite, task, layer or
+  episode property, or the sample set."
 ---
 
 # RRD Datasets: Download Recordings
