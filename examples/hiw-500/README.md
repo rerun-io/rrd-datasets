@@ -35,7 +35,6 @@ The conversion does not redistribute the source dataset: it downloads it at runt
 
 The converted recordings of the whole HIW-500 dataset are hosted on a public bucket.
 They are built from source revision [`2ca7ffcd`](https://huggingface.co/datasets/BitRobot/HIW-500/tree/2ca7ffcd85ec5212f81ae08491a4076bf48ea841), dated 2026-06-29, with rerun-sdk 0.37.0.
-The bucket's [README](https://public.rrd.store/hiw-500/README.md) lists the files and their licenses.
 
 To download the sample set, the four sample episodes (0.63 GB), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following from the repository root.
 It downloads the samples into `rrds/hiw-500/` and needs [rclone installed](https://rclone.org/install/):
