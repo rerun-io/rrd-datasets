@@ -29,18 +29,22 @@ The converted recordings of the whole LIBERO dataset are hosted on a public buck
 They are built from source revision [`f13aa24a`](https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/tree/f13aa24a3da8c43c7225569f28c562979fa0e35a), dated 2025-05-18, with rerun-sdk 0.37.0.
 The bucket's [README](https://public.rrd.store/libero/README.md) lists the files and their licenses.
 
-To download the sample set, the five sample task files (250 demos, 1.55 GB), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following from the repository root.
+To download the sample set, the five sample task files (250 demos, 1.55 GB), run the following from the repository root.
 It downloads the samples into `rrds/libero/` and needs [rclone installed](https://rclone.org/install/):
 
 ```bash
-rclone copy :http:libero rrds/libero --http-url https://public.rrd.store --files-from examples/libero/rrd_samples.txt --no-traverse --transfers 32 --progress
+rclone config create rrd-store s3 provider=Other endpoint=https://public.rrd.store # only once
+rclone copy rrd-store:datasets/samples/libero rrds/libero --transfers 32 --progress
 ```
 
-If a listed file already exists in `rrds/libero/` but differs from the bucket copy, for example a recording you converted yourself, the command overwrites it.
+If a file already exists in `rrds/libero/` but differs from the bucket copy, for example a recording you converted yourself, the command overwrites it.
 Files that already match are skipped, so running the command again resumes an interrupted download.
 Once you have samples ready, you can skip steps 1 and 2 of [Local Runs](#local-runs) and go to [View](#3-view).
 
-To download other samples, or to copy the whole dataset into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
+The whole dataset (47.2 GB) is in `rrd-store:datasets/libero`, with one folder per layer.
+Run `rclone lsf rrd-store:datasets/libero` to list it.
+To copy one layer, name its folder on both sides, as in `rclone copy rrd-store:datasets/libero/base rrds/libero/base`.
+To download chosen tasks or episodes, or to copy into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
 Without a coding agent, follow its [rclone steps](../../.agents/skills/rrd-datasets-download/references/rclone.md).
 
 ## Local Runs

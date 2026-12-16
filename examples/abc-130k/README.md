@@ -32,12 +32,13 @@ The bucket's [README](https://public.rrd.store/abc-130k/README.md) lists the fil
 > They come from a later version of the converter that is not in this repository.
 > It splits each episode into the layers the bucket's README describes.
 
-To download the sample set, the five sample episodes (2.12 GB), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following from the repository root.
+To download the sample set, the five sample episodes (2.12 GB), run the following from the repository root.
 It downloads the samples into `rrds/abc-130k-r2/` and needs [rclone installed](https://rclone.org/install/).
 The folder is separate from `rrds/abc-130k/`, where this example writes its own conversions:
 
 ```bash
-rclone copy :http:abc-130k rrds/abc-130k-r2 --http-url https://public.rrd.store --files-from examples/abc-130k/rrd_samples.txt --no-traverse --transfers 32 --progress
+rclone config create rrd-store s3 provider=Other endpoint=https://public.rrd.store # only once
+rclone copy rrd-store:datasets/samples/abc-130k rrds/abc-130k-r2 --transfers 32 --progress
 ```
 
 Files that already match are skipped, so running the command again resumes an interrupted download.
@@ -51,7 +52,10 @@ pixi run -e abc rerun rrds/abc-130k-r2/*/<id>.rrd rrds/abc-130k-r2/blueprints/de
   --asset rrds/abc-130k-r2/assets/urdf-model-right.rrd
 ```
 
-To download other samples, or to copy the whole dataset into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
+The whole dataset (59.3 TB) is in `rrd-store:datasets/abc-130k`, with one folder per layer.
+Run `rclone lsf rrd-store:datasets/abc-130k` to list it.
+To copy one layer, name its folder on both sides, as in `rclone copy rrd-store:datasets/abc-130k/base rrds/abc-130k-r2/base`.
+To download chosen tasks or episodes, or to copy into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
 Without a coding agent, follow its [rclone steps](../../.agents/skills/rrd-datasets-download/references/rclone.md).
 
 ## Local Runs

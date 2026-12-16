@@ -65,6 +65,14 @@ Currently supported datasets, with their converted recordings on the public buck
 | [MolmoAct2-BimanualYAM](examples/molmoact2) | Bi-manual arm                 | LeRobot3 | [link](examples/molmoact2/README.md#converted-recordings) |
 | _More to come_                              |                               |          |                                                           |
 
+S3 tools can list and download from the bucket without credentials.
+Use the endpoint `https://public.rrd.store`, the bucket name `datasets`, and path-style addressing if your tool asks.
+For example, with the AWS CLI:
+
+```bash
+aws s3 ls s3://datasets/ --no-sign-request --endpoint-url https://public.rrd.store
+```
+
 ## Repository structure
 
 The repository is organized around self-contained dataset examples, with shared utilities kept alongside them.
@@ -107,7 +115,7 @@ pixi run -e abc convert
 pixi run -e <env> <stage>      # blueprint, register, …
 ```
 
-To start from the converted recordings, download a sample set with the rclone command in the example's README, such as [LIBERO](examples/libero/README.md#converted-recordings).
+To start from the converted recordings, download a sample set with the rclone commands in the example's README, such as [LIBERO](examples/libero/README.md#converted-recordings).
 For a whole dataset or any part of it, ask your coding agent to use the `rrd-datasets-download` skill.
 
 The examples intentionally favor readable conversion code over abstraction.
