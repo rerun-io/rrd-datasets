@@ -38,10 +38,11 @@ They are built from source revision [`2ca7ffcd`](https://huggingface.co/datasets
 The bucket's [README](https://public.rrd.store/hiw-500/README.md) lists the files and their licenses.
 
 To download the sample set, the four sample episodes (0.63 GB), run the following from the repository root.
-It downloads the samples into `rrds/hiw-500/` and needs [rclone installed](https://rclone.org/install/):
+The first command adds the bucket to rclone, and is needed only once.
+The second downloads the samples into `rrds/hiw-500/` and needs [rclone installed](https://rclone.org/install/):
 
 ```bash
-rclone config create rrd-store s3 provider=Other endpoint=https://public.rrd.store # only once
+rclone config create rrd-store s3 provider=Other endpoint=https://public.rrd.store
 rclone copy rrd-store:datasets/samples/hiw-500 rrds/hiw-500 --transfers 32 --progress
 ```
 
@@ -51,8 +52,7 @@ Once you have samples ready, you can skip steps 1 and 2 of [Local Runs](#local-r
 
 The whole dataset (12.2 TB) is in `rrd-store:datasets/hiw-500`, with one folder per layer.
 Run `rclone lsf rrd-store:datasets/hiw-500` to list it.
-To copy one layer, name its folder on both sides, as in `rclone copy rrd-store:datasets/hiw-500/base rrds/hiw-500/base`.
-To download chosen tasks or episodes, or to copy into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
+To download chosen layers, tasks or episodes, or to copy into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
 Without a coding agent, follow its [rclone steps](../../.agents/skills/rrd-datasets-download/references/rclone.md).
 
 ## Local Runs

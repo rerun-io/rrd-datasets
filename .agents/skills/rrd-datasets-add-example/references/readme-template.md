@@ -113,10 +113,11 @@ They are built from source revision [`[short sha]`](https://huggingface.co/datas
 The bucket's [README](https://public.rrd.store/[dataset]/README.md) lists the files and their licenses.
 
 To download the sample set, the [N] sample [unit]s ([N] [episode]s, [size]), run the following from the repository root.
-It downloads the samples into `rrds/[dataset]/` and needs [rclone installed](https://rclone.org/install/):
+The first command adds the bucket to rclone, and is needed only once.
+The second downloads the samples into `rrds/[dataset]/` and needs [rclone installed](https://rclone.org/install/):
 
 ```bash
-rclone config create rrd-store s3 provider=Other endpoint=https://public.rrd.store # only once
+rclone config create rrd-store s3 provider=Other endpoint=https://public.rrd.store
 rclone copy rrd-store:datasets/samples/[dataset] rrds/[dataset] --transfers 32 --progress
 ```
 
@@ -126,8 +127,7 @@ Once you have samples ready, you can skip steps 1 and 2 of [Local Runs](#local-r
 
 The whole dataset ([size]) is in `rrd-store:datasets/[dataset]`, with one folder per layer.
 Run `rclone lsf rrd-store:datasets/[dataset]` to list it.
-To copy one layer, name its folder on both sides, as in `rclone copy rrd-store:datasets/[dataset]/base rrds/[dataset]/base`.
-To download chosen tasks or episodes, or to copy into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
+To download chosen layers, tasks or episodes, or to copy into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
 Without a coding agent, follow its [rclone steps](../../.agents/skills/rrd-datasets-download/references/rclone.md).
 
 ## Local Runs

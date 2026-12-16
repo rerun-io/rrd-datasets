@@ -30,10 +30,11 @@ They are built from source revision [`f13aa24a`](https://huggingface.co/datasets
 The bucket's [README](https://public.rrd.store/libero/README.md) lists the files and their licenses.
 
 To download the sample set, the five sample task files (250 demos, 1.55 GB), run the following from the repository root.
-It downloads the samples into `rrds/libero/` and needs [rclone installed](https://rclone.org/install/):
+The first command adds the bucket to rclone, and is needed only once.
+The second downloads the samples into `rrds/libero/` and needs [rclone installed](https://rclone.org/install/):
 
 ```bash
-rclone config create rrd-store s3 provider=Other endpoint=https://public.rrd.store # only once
+rclone config create rrd-store s3 provider=Other endpoint=https://public.rrd.store
 rclone copy rrd-store:datasets/samples/libero rrds/libero --transfers 32 --progress
 ```
 
@@ -43,8 +44,7 @@ Once you have samples ready, you can skip steps 1 and 2 of [Local Runs](#local-r
 
 The whole dataset (47.2 GB) is in `rrd-store:datasets/libero`, with one folder per layer.
 Run `rclone lsf rrd-store:datasets/libero` to list it.
-To copy one layer, name its folder on both sides, as in `rclone copy rrd-store:datasets/libero/base rrds/libero/base`.
-To download chosen tasks or episodes, or to copy into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
+To download chosen layers, tasks or episodes, or to copy into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
 Without a coding agent, follow its [rclone steps](../../.agents/skills/rrd-datasets-download/references/rclone.md).
 
 ## Local Runs
