@@ -4,8 +4,8 @@ description:
   "Copy converted Rerun recordings (.rrd) of the rrd-datasets examples from
   the public bucket at https://public.rrd.store to a local folder or to the
   user's own bucket with rclone. Use when the user wants converted
-  recordings: the whole dataset, a part chosen by suite, task or layer, or
-  the sample set."
+  recordings: the whole dataset, a part chosen by suite, task, layer or
+  episode property, or the sample set."
 ---
 
 # RRD Datasets: Download Recordings
@@ -25,8 +25,9 @@ For ABC-130k, tell the user that the whole dataset is 59.3 TB and takes days to 
 A whole copy is fine if the user wants it.
 Also explain the optional `video_gop10_640x480` layer from the ABC-130k section of `references/rclone.md`, and let the user decide whether to include it.
 
-For a part, download the manifest and look up the values the request names, such as the distinct `task` values.
-Each dataset's properties are in its section under Datasets in `references/rclone.md`.
+For layers, suites and tasks, use the filters in the dataset's section under Datasets in `references/rclone.md`.
+For anything the file names do not show, such as episode length, use the manifest.
+Look up the values the request names before you filter by them, such as the distinct `task` values in the manifest.
 Values differ in small ways, for example MolmoAct2 has both `Spell out Ai2` and `spell out AI2`.
 When a request matches several values or none, show the candidates and let the user choose.
 
@@ -42,7 +43,7 @@ When a request matches several values or none, show the candidates and let the u
 
 ## 3. Report the size and time
 
-Write the file list, then report the number of episodes and files, the total size, and the rough time from step 3 of `references/rclone.md`.
+Report the number of files, the total size, and the rough time, as step 4 of `references/rclone.md` describes.
 When the user does not know their throughput, offer to copy the sample set first and read the average speed from rclone's summary.
 Wait for the user's go.
 

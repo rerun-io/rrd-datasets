@@ -114,7 +114,7 @@ The environment flag picks which example they run on (`-e hiw`, `-e libero`).
 | `upload-asset`     | Copies the shared assets into the bucket.                                                                        |
 
 A task exists only where the dataset needs it.
-Published recordings have no task: the README's Converted Recordings section gives the rclone command that downloads them.
+Published recordings have no task: the README's Converted Recordings section gives the rclone commands that download them.
 abc-130k has no shared asset and so no `upload-asset`, and it adds a `demo` task of its own.
 hiw-500 and libero also have one task per layer, named `convert-[layer]`.
 

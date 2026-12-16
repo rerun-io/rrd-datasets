@@ -26,9 +26,10 @@ The README then never holds a stub, and it never describes something that does n
 Sections tied to one module are written once.
 Mapping to Rerun, More about Layers, and Rerun APIs demonstrated grow by one entry per layer.
 The final pass covers what depends on the whole: the opening paragraph names the layer set, and the Converted Recordings section exists only after publication.
-Publication puts the recordings and their `manifest.parquet` in the `[dataset]` folder of `https://public.rrd.store`, and adds `rrd_samples.txt` beside the README.
-It happens outside this repository, so write the section only once the folder exists.
-Then also add a section for the dataset under Datasets in `references/rclone.md` of the `rrd-datasets-download` skill: its folder, pixi environment, license files, size, layers, properties and `wanted` examples.
+Publication puts the recordings and their `manifest.parquet` in the `[dataset]` folder of `https://public.rrd.store`, and a copy of the sample set in `samples/[dataset]`.
+The sample set keeps the dataset folder's layout, with the README, the license files, the assets and the blueprint.
+It happens outside this repository, so write the section only once both folders exist.
+Then also add a section for the dataset under Datasets in `references/rclone.md` of the `rrd-datasets-download` skill: its folder, pixi environment, license files, size, layers, filters, properties and `wanted` examples.
 The root README table has the columns Dataset, Domain, Input, and Converted recordings.
 In both, add the new dataset after the existing ones.
 The Converted recordings cell links to the example's section, as in `[link](examples/libero/README.md#converted-recordings)`.
@@ -111,18 +112,22 @@ The converted recordings of the whole [Dataset Name] dataset are hosted on a pub
 They are built from source revision [`[short sha]`](https://huggingface.co/datasets/[org/repo]/tree/[full sha]), dated [YYYY-MM-DD], with rerun-sdk [version].
 The bucket's [README](https://public.rrd.store/[dataset]/README.md) lists the files and their licenses.
 
-To download the sample set, the [N] sample [unit]s ([N] [episode]s, [size]), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following from the repository root.
-It downloads the samples into `rrds/[dataset]/` and needs [rclone installed](https://rclone.org/install/):
+To download the sample set, the [N] sample [unit]s ([N] [episode]s, [size]), run the following from the repository root.
+The first command adds the bucket to rclone, and is needed only once.
+The second downloads the samples into `rrds/[dataset]/` and needs [rclone installed](https://rclone.org/install/):
 
 ```bash
-rclone copy :http:[dataset] rrds/[dataset] --http-url https://public.rrd.store --files-from examples/[dataset]/rrd_samples.txt --no-traverse --transfers 32 --progress
+rclone config create rrd-store s3 provider=Other endpoint=https://public.rrd.store
+rclone copy rrd-store:datasets/samples/[dataset] rrds/[dataset] --transfers 32 --progress
 ```
 
-If a listed file already exists in `rrds/[dataset]/` but differs from the bucket copy, for example a recording you converted yourself, the command overwrites it.
+If a file already exists in `rrds/[dataset]/` but differs from the bucket copy, for example a recording you converted yourself, the command overwrites it.
 Files that already match are skipped, so running the command again resumes an interrupted download.
 Once you have samples ready, you can skip steps 1 and 2 of [Local Runs](#local-runs) and go to [View](#3-view).
 
-To download other samples, or to copy the whole dataset into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
+The whole dataset ([size]) is in `rrd-store:datasets/[dataset]`, with one folder per layer.
+Run `rclone lsf rrd-store:datasets/[dataset]` to list it.
+To download chosen layers, tasks or episodes, or to copy into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
 Without a coding agent, follow its [rclone steps](../../.agents/skills/rrd-datasets-download/references/rclone.md).
 
 ## Local Runs
