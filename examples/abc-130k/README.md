@@ -32,16 +32,16 @@ Both are built from source revision [`29136bc9`](https://huggingface.co/datasets
 | Newer   | [`public.rrd.store`](https://public.rrd.store/)                      | Several layers per episode, with the source video as recorded | 59.3 TB | 0.37.0    |
 | Older   | [Hugging Face bucket](https://huggingface.co/buckets/rerun/abc-130k) | One file per episode, with re-encoded video                   | 33.8 TB | 0.34.1    |
 
-The newer version also adds a 3D view and the entities it shows: the two arm models and camera views.
+We provide two versions because the newer one is better for working with the data, while the older one matches the code in this example.
 
-The older version was written by this example at the tag [`abc-release-0.34`](https://github.com/rerun-io/rrd-datasets/tree/abc-release-0.34/examples/abc-130k).
+The newer version preserves all the raw data, has more properties to query, and puts the re-encoded video in a separate, optional layer.
+It also adds a 3D view with the two arm models and camera views.
+A later version of the converter, which is not in this repository, wrote it.
+
+The older version was written by this example at the tag [`abc-release-0.34`](https://github.com/rerun-io/rrd-datasets/tree/abc-release-0.34/examples/abc-130k), so you can see how it was made and convert episodes the same way.
 To download it, follow the README in the Hugging Face bucket.
 
 The rest of this section is about the newer version.
-
-> **Note:** The code in this example is valid, but the newer recordings were not converted with it, so they are not exactly the same as what it writes.
-> They come from a later version of the converter that is not in this repository.
-> It splits each episode into several layers.
 
 To download the sample set, the five sample episodes (2.12 GB), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following from the repository root.
 It downloads the samples into `rrds/abc-130k-r2/` and needs [rclone installed](https://rclone.org/install/).
