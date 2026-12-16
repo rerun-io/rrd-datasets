@@ -272,13 +272,6 @@ hiw_500 = { path = "examples/hiw-500", editable = true, extras = ["cloud"] }
 
 [feature.hiw-500.activation.env]
 PACKAGE_DIR = "examples/hiw-500"
-# This dataset converts into a HuggingFace bucket named after it, so the hiw environments pick
-# that backend and bucket while `rrd_datasets_common` keeps its own `s3` default and placeholder
-# buckets. `HF_NAMESPACE` stays the caller's: the bucket lives in their namespace.
-# Keep the `${VAR:-default}` form. A literal value here would override a caller's own
-# `STORAGE_BACKEND=s3`, since pixi's activation wins over the surrounding shell.
-STORAGE_BACKEND = "${STORAGE_BACKEND:-hf}"
-HF_BUCKET = "${HF_BUCKET:-hiw-500}"
 
 # Test-only: writes and reads small MCAPs to check that camera messages round-trip.
 [feature.hiw-500-dev.pypi-dependencies]
@@ -372,10 +365,6 @@ libero = { path = "examples/libero", editable = true, extras = ["cloud"] }
 
 [feature.libero.activation.env]
 PACKAGE_DIR = "examples/libero"
-# The dataset converts into a HuggingFace bucket named after it.
-# The `${VAR:-default}` form lets a caller's own setting win.
-STORAGE_BACKEND = "${STORAGE_BACKEND:-hf}"
-HF_BUCKET = "${HF_BUCKET:-libero}"
 
 # Dataset tasks are in their own feature, which only the libero environment includes.
 # Every dataset names its stages the same way (download, convert, register, …),
@@ -459,10 +448,6 @@ rerun-notebook = "==0.43.1"
 
 [feature.molmoact2.activation.env]
 PACKAGE_DIR = "examples/molmoact2"
-# The dataset converts into a HuggingFace bucket named after it.
-# The `${VAR:-default}` form lets a caller's own setting win.
-STORAGE_BACKEND = "${STORAGE_BACKEND:-hf}"
-HF_BUCKET = "${HF_BUCKET:-molmoact2}"
 
 # Dataset tasks are in their own feature, which only the molmo environment includes.
 # Every dataset names its stages the same way (download, convert, register, …),

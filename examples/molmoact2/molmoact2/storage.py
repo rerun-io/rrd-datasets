@@ -8,7 +8,7 @@ Everything the dataset owns sits under one prefix, split by kind:
     <prefix>blueprints/default.rbl                # the default viewer layout
 
 The backend and bucket come from `rrd_datasets_common.storage`. This module only owns the layout
-under the prefix. The `molmo` pixi environments default to the `hf` backend and the `molmoact2` bucket.
+under the prefix.
 """
 
 from __future__ import annotations

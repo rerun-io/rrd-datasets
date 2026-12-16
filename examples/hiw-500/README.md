@@ -31,10 +31,25 @@ The [Modal](https://modal.com/)-based [remote version](#remote-convert-example-o
 
 The conversion does not redistribute the source dataset: it downloads it at runtime from the original Hugging Face repo.
 
-### Converted `.rrd` Dataset
+## Converted Recordings
 
-Converted recordings are published at [`rerun/hiw-500`](https://huggingface.co/buckets/rerun/hiw-500) — download them directly if you only want the Rerun data.
+The converted recordings of the whole HIW-500 dataset are hosted on a public bucket.
 They are built from source revision [`2ca7ffcd`](https://huggingface.co/datasets/BitRobot/HIW-500/tree/2ca7ffcd85ec5212f81ae08491a4076bf48ea841), dated 2026-06-29, with rerun-sdk 0.37.0.
+The bucket's [README](https://public.rrd.store/hiw-500/README.md) lists the files and their licenses.
+
+To download the sample set, the four sample episodes (0.63 GB), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following from the repository root.
+It downloads the samples into `rrds/hiw-500/` and needs [rclone installed](https://rclone.org/install/):
+
+```bash
+rclone copy :http:hiw-500 rrds/hiw-500 --http-url https://public.rrd.store --files-from examples/hiw-500/rrd_samples.txt --no-traverse --transfers 32 --progress
+```
+
+If a listed file already exists in `rrds/hiw-500/` but differs from the bucket copy, for example a recording you converted yourself, the command overwrites it.
+Files that already match are skipped, so running the command again resumes an interrupted download.
+Once you have samples ready, you can skip steps 1 and 2 of [Local Runs](#local-runs) and go to [View](#3-view).
+
+To download other samples, or to copy the whole dataset into your own bucket, ask your coding agent to use the [`rrd-datasets-download`](../../.agents/skills/rrd-datasets-download/SKILL.md) skill.
+Without a coding agent, follow its [rclone steps](../../.agents/skills/rrd-datasets-download/references/rclone.md).
 
 ## Local Runs
 
@@ -135,38 +150,25 @@ https://github.com/user-attachments/assets/004b2ee1-9312-44a6-a5e4-6b01ec334188
 The steps above run locally on the downloaded sample episodes.
 The following steps convert the full dataset on cloud workers.
 
-### 1. Prerequisite: storage backend
+### 1. Prerequisite: S3 storage
 
-Set the env vars for your storage backend in the shell, or edit the defaults in
-[`rrd_datasets_common/storage.py`](../../packages/rrd_datasets_common/rrd_datasets_common/storage.py) (backend, buckets) and
-[`rrd_datasets_common/modal_jobs/store.py`](../../packages/rrd_datasets_common/rrd_datasets_common/modal_jobs/store.py) (role ARN).
-The dataset's own layout under the bucket lives in [`storage.py`](hiw_500/storage.py):
+Converted RRDs are written to an S3 bucket with [`boto3`](https://docs.aws.amazon.com/boto3/latest/), and AWS access uses [Modal's OIDC](https://modal.com/docs/guide/oidc-integration) identity exchanged for temporary credentials (no keys stored).
+Set the env vars below, or edit the placeholders in [`rrd_datasets_common/storage.py`](../../packages/rrd_datasets_common/rrd_datasets_common/storage.py) and [`rrd_datasets_common/modal_jobs/store.py`](../../packages/rrd_datasets_common/rrd_datasets_common/modal_jobs/store.py) (role ARN).
+The dataset's own layout under `s3://<bucket>/hiw-500/` lives in [`storage.py`](hiw_500/storage.py):
 
-| Env var                                           | Backend | What it is                                                             |
-| ------------------------------------------------- | ------- | ---------------------------------------------------------------------- |
-| `STORAGE_BACKEND`                                 | both    | Which bucket kind, `hf` or `s3` — `hf` in the `hiw` environments       |
-| `HF_NAMESPACE`                                    | hf      | The user or org that owns the bucket — set this one                    |
-| `HF_BUCKET`                                       | hf      | Bucket the RRDs are written to, `hiw-500` by default — create it first |
-| `HF_BUCKET_ACCESS_KEY_ID` / `…_SECRET_ACCESS_KEY` | hf      | The HF S3 credentials                                                  |
+| Env var        | What it is                                                              |
+| -------------- | ----------------------------------------------------------------------- |
+| `S3_BUCKET`    | Bucket the RRDs are written to                                          |
+| `S3_REGION`    | Bucket region (workers run in the same region)                          |
+| `AWS_ROLE_ARN` | IAM role that trusts Modal's OIDC issuer and can read/write that bucket |
 
-Converted RRDs land in a bucket, and `STORAGE_BACKEND` picks which kind.
+The values committed in the repo are placeholders.
 
-This example converts to a [Hugging Face Storage Bucket](https://huggingface.co/docs/hub/main/en/storage-buckets-s3)
-behind its S3-compatible gateway, reached with `boto3` like any S3 bucket.
-The `hiw` environments default `STORAGE_BACKEND` to `hf` and `HF_BUCKET` to `hiw-500`, so the namespace that owns the bucket is the one value you have to set.
-Your own `export` wins over both defaults.
-Access uses [HF S3 credentials](https://huggingface.co/docs/hub/storage-buckets-s3#generating-s3-credentials): an access key ID prefixed `HFAK…` and a secret access key.
-Generate them from a fine-grained HF token scoped to the bucket.
-The launcher passes them to the workers as an ephemeral per-run secret.
-
-`HF_NAMESPACE` has no default, and the bucket has to exist.
-
-> **Note:** to store in an AWS S3 bucket instead, `export STORAGE_BACKEND=s3` and follow the
-> [S3 prerequisite in the ABC-130k example](../abc-130k/README.md#1-prerequisite-s3-storage).
+> **Note:** to store in a Hugging Face bucket instead, `export STORAGE_BACKEND=hf` and set `HF_NAMESPACE`, `HF_BUCKET` and the [HF S3 credentials](https://huggingface.co/docs/hub/storage-buckets-s3#generating-s3-credentials) `HF_BUCKET_ACCESS_KEY_ID` and `HF_BUCKET_SECRET_ACCESS_KEY`.
 
 ### 2. Prerequisite: Modal setup
 
-The [Modal](https://modal.com/) job under `hiw_500/modal_jobs/` fans episodes out across workers: each worker downloads one episode, converts it, and uploads the `.rrd` layers to a Hugging Face bucket.
+The [Modal](https://modal.com/) job under `hiw_500/modal_jobs/` fans episodes out across workers: each worker downloads one episode, converts it, and uploads the `.rrd` layers to the S3 bucket.
 
 To set it up:
 
@@ -215,7 +217,7 @@ A worker downloads only what the selected layers read.
 ### 4. Upload the blueprint
 
 `pixi run -e hiw blueprint` writes `blueprints/hiw-500/default.rbl`.
-To upload it to your HF bucket (`s3://<bucket>/blueprints/`), run:
+To upload it to your bucket (`s3://<bucket>/hiw-500/blueprints/`), run:
 
 ```bash
 pixi run -e hiw upload-blueprint
@@ -225,7 +227,7 @@ pixi run -e hiw upload-blueprint
 
 Run `pixi run -e hiw convert-urdf` once locally.
 It will build the asset model rrd as `rrds/hiw-500/assets/urdf-model.rrd`.
-To upload it to your HF bucket (`s3://<bucket>/assets/`), run:
+To upload it to your bucket (`s3://<bucket>/hiw-500/assets/`), run:
 
 ```bash
 pixi run -e hiw upload-asset

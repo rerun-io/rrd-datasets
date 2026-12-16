@@ -126,38 +126,25 @@ https://github.com/user-attachments/assets/4b107809-2565-43d2-93e3-b8ca97cc54a4
 The steps above run locally on the downloaded sample files.
 The following steps convert the full dataset on cloud workers.
 
-### 1. Prerequisite: storage backend
+### 1. Prerequisite: S3 storage
 
-Set the env vars for your storage backend in the shell, or edit the defaults in
-[`rrd_datasets_common/storage.py`](../../packages/rrd_datasets_common/rrd_datasets_common/storage.py) (backend, buckets) and
-[`rrd_datasets_common/modal_jobs/store.py`](../../packages/rrd_datasets_common/rrd_datasets_common/modal_jobs/store.py) (role ARN).
-The dataset's own layout under the bucket lives in [`storage.py`](libero/storage.py):
+Converted RRDs are written to an S3 bucket with [`boto3`](https://docs.aws.amazon.com/boto3/latest/), and AWS access uses [Modal's OIDC](https://modal.com/docs/guide/oidc-integration) identity exchanged for temporary credentials (no keys stored).
+Set the env vars below, or edit the placeholders in [`rrd_datasets_common/storage.py`](../../packages/rrd_datasets_common/rrd_datasets_common/storage.py) and [`rrd_datasets_common/modal_jobs/store.py`](../../packages/rrd_datasets_common/rrd_datasets_common/modal_jobs/store.py) (role ARN).
+The dataset's own layout under `s3://<bucket>/libero/` lives in [`storage.py`](libero/storage.py):
 
-| Env var                                           | Backend | What it is                                                            |
-| ------------------------------------------------- | ------- | --------------------------------------------------------------------- |
-| `STORAGE_BACKEND`                                 | both    | Which bucket kind, `hf` or `s3` — `hf` in the `libero` environments   |
-| `HF_NAMESPACE`                                    | hf      | The user or org that owns the bucket — set this one                   |
-| `HF_BUCKET`                                       | hf      | Bucket the RRDs are written to, `libero` by default — create it first |
-| `HF_BUCKET_ACCESS_KEY_ID` / `…_SECRET_ACCESS_KEY` | hf      | The HF S3 credentials                                                 |
+| Env var        | What it is                                                              |
+| -------------- | ----------------------------------------------------------------------- |
+| `S3_BUCKET`    | Bucket the RRDs are written to                                          |
+| `S3_REGION`    | Bucket region (workers run in the same region)                          |
+| `AWS_ROLE_ARN` | IAM role that trusts Modal's OIDC issuer and can read/write that bucket |
 
-Converted RRDs land in a bucket, and `STORAGE_BACKEND` picks which kind.
+The values committed in the repo are placeholders.
 
-This example converts to a [Hugging Face Storage Bucket](https://huggingface.co/docs/hub/main/en/storage-buckets-s3)
-behind its S3-compatible gateway, reached with `boto3` like any S3 bucket.
-The `libero` environments default `STORAGE_BACKEND` to `hf` and `HF_BUCKET` to `libero`, so the namespace that owns the bucket is the one value you have to set.
-Your own `export` wins over both defaults.
-Access uses [HF S3 credentials](https://huggingface.co/docs/hub/storage-buckets-s3#generating-s3-credentials): an access key ID prefixed `HFAK…` and a secret access key.
-Generate them from a fine-grained HF token scoped to the bucket.
-The launcher passes them to the workers as an ephemeral per-run secret.
-
-`HF_NAMESPACE` has no default, and the bucket has to exist.
-
-> **Note:** to store in an AWS S3 bucket instead, `export STORAGE_BACKEND=s3` and follow the
-> [S3 prerequisite in the ABC-130k example](../abc-130k/README.md#1-prerequisite-s3-storage).
+> **Note:** to store in a Hugging Face bucket instead, `export STORAGE_BACKEND=hf` and set `HF_NAMESPACE`, `HF_BUCKET` and the [HF S3 credentials](https://huggingface.co/docs/hub/storage-buckets-s3#generating-s3-credentials) `HF_BUCKET_ACCESS_KEY_ID` and `HF_BUCKET_SECRET_ACCESS_KEY`.
 
 ### 2. Prerequisite: Modal setup
 
-The [Modal](https://modal.com/) job under `libero/modal_jobs/` fans the 130 task files out across workers: each worker downloads one task file, converts every demo in it, and uploads the `.rrd` layers to a Hugging Face bucket.
+The [Modal](https://modal.com/) job under `libero/modal_jobs/` fans the 130 task files out across workers: each worker downloads one task file, converts every demo in it, and uploads the `.rrd` layers to the S3 bucket.
 
 To set it up:
 
@@ -204,7 +191,7 @@ Every layer reads the same task file, so a worker downloads it whatever the sele
 ### 4. Upload the blueprint
 
 `pixi run -e libero blueprint` writes `blueprints/libero/default.rbl`.
-To upload it to your HF bucket (`s3://<bucket>/blueprints/`), run:
+To upload it to your bucket (`s3://<bucket>/libero/blueprints/`), run:
 
 ```bash
 pixi run -e libero upload-blueprint
@@ -214,7 +201,7 @@ pixi run -e libero upload-blueprint
 
 Run `pixi run -e libero convert-urdf` once locally.
 It will build the asset model rrd as `rrds/libero/assets/urdf-model.rrd`.
-To upload it to your HF bucket (`s3://<bucket>/assets/`), run:
+To upload it to your bucket (`s3://<bucket>/libero/assets/`), run:
 
 ```bash
 pixi run -e libero upload-asset

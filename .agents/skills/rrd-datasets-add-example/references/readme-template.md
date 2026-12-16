@@ -28,9 +28,10 @@ Mapping to Rerun, More about Layers, and Rerun APIs demonstrated grow by one ent
 The final pass covers what depends on the whole: the opening paragraph names the layer set, and the Converted Recordings section exists only after publication.
 Publication puts the recordings and their `manifest.parquet` in the `[dataset]` folder of `https://public.rrd.store`, and adds `rrd_samples.txt` beside the README.
 It happens outside this repository, so write the section only once the folder exists.
-Then also add the dataset to the `rrd-datasets-download` skill: the description and the dataset question in its `SKILL.md`, and the time table and the manifest columns in its `references/rclone.md`.
+Then also add a section for the dataset under Datasets in `references/rclone.md` of the `rrd-datasets-download` skill: its folder, pixi environment, license files, size, layers, properties and `wanted` examples.
 The root README table has the columns Dataset, Domain, Input, and Converted recordings.
-The Converted recordings cell links to the example's section, as in ``[`libero via public.rrd.store`](examples/libero/README.md#converted-recordings)``.
+In both, add the new dataset after the existing ones.
+The Converted recordings cell links to the example's section, as in `[link](examples/libero/README.md#converted-recordings)`.
 
 ## How to fill it
 
@@ -228,29 +229,25 @@ The video below shows what it looks like.
 The steps above run locally on the downloaded sample [unit]s.
 The following steps convert the full dataset on cloud workers.
 
-### 1. Prerequisite: storage backend
+### 1. Prerequisite: S3 storage
 
-Set the env vars for your storage backend in the shell, or edit the defaults in [`rrd_datasets_common/storage.py`](../../packages/rrd_datasets_common/rrd_datasets_common/storage.py) (backend, buckets) and [`rrd_datasets_common/modal_jobs/store.py`](../../packages/rrd_datasets_common/rrd_datasets_common/modal_jobs/store.py) (role ARN).
-Your own `export` wins over the defaults.
+Converted RRDs are written to an S3 bucket with [`boto3`](https://docs.aws.amazon.com/boto3/latest/), and AWS access uses [Modal's OIDC](https://modal.com/docs/guide/oidc-integration) identity exchanged for temporary credentials (no keys stored).
+Set the env vars below, or edit the placeholders in [`rrd_datasets_common/storage.py`](../../packages/rrd_datasets_common/rrd_datasets_common/storage.py) and [`rrd_datasets_common/modal_jobs/store.py`](../../packages/rrd_datasets_common/rrd_datasets_common/modal_jobs/store.py) (role ARN).
+The dataset's own layout under `s3://<bucket>/[dataset]/` lives in [`storage.py`]([pkg]/storage.py):
 
-| Env var                                           | Backend | What it is                                                               |
-| ------------------------------------------------- | ------- | ------------------------------------------------------------------------ |
-| `STORAGE_BACKEND`                                 | both    | Which bucket kind, `hf` or `s3` — `hf` in the `[env]` environments       |
-| `HF_NAMESPACE`                                    | hf      | The user or org that owns the bucket — set this one                      |
-| `HF_BUCKET`                                       | hf      | Bucket the RRDs are written to, `[dataset]` by default — create it first |
-| `HF_BUCKET_ACCESS_KEY_ID` / `…_SECRET_ACCESS_KEY` | hf      | The HF S3 credentials                                                    |
+| Env var        | What it is                                                              |
+| -------------- | ----------------------------------------------------------------------- |
+| `S3_BUCKET`    | Bucket the RRDs are written to                                          |
+| `S3_REGION`    | Bucket region (workers run in the same region)                          |
+| `AWS_ROLE_ARN` | IAM role that trusts Modal's OIDC issuer and can read/write that bucket |
 
-This example converts to a [Hugging Face Storage Bucket](https://huggingface.co/docs/hub/main/en/storage-buckets-s3) behind its S3-compatible gateway, reached with `boto3` like any S3 bucket.
-Access uses [HF S3 credentials](https://huggingface.co/docs/hub/storage-buckets-s3#generating-s3-credentials): an access key ID prefixed `HFAK…` and a secret access key.
-Generate them from a fine-grained HF token scoped to the bucket.
-The launcher passes them to the workers as an ephemeral per-run secret.
-The dataset's own layout under the bucket is defined in [`storage.py`]([pkg]/storage.py).
+The values committed in the repo are placeholders.
 
-> **Note:** to store in an AWS S3 bucket instead, `export STORAGE_BACKEND=s3` and follow the [S3 prerequisite in the ABC-130k example](../abc-130k/README.md#1-prerequisite-s3-storage).
+> **Note:** to store in a Hugging Face bucket instead, `export STORAGE_BACKEND=hf` and set `HF_NAMESPACE`, `HF_BUCKET` and the [HF S3 credentials](https://huggingface.co/docs/hub/storage-buckets-s3#generating-s3-credentials) `HF_BUCKET_ACCESS_KEY_ID` and `HF_BUCKET_SECRET_ACCESS_KEY`.
 
 ### 2. Prerequisite: Modal setup
 
-The [Modal](https://modal.com/) job under `[pkg]/modal_jobs/` runs one worker per [unit]: each worker downloads its [unit], converts it, and uploads the `.rrd` layers to a Hugging Face bucket.
+The [Modal](https://modal.com/) job under `[pkg]/modal_jobs/` runs one worker per [unit]: each worker downloads its [unit], converts it, and uploads the `.rrd` layers to the S3 bucket.
 
 To set it up:
 
@@ -303,7 +300,7 @@ A worker downloads only what the selected layers read.
 ### 4. Upload the blueprint
 
 `pixi run -e [env] blueprint` writes `blueprints/[dataset]/default.rbl`.
-To upload it to your HF bucket (`s3://<bucket>/blueprints/`), run:
+To upload it to your bucket (`s3://<bucket>/[dataset]/blueprints/`), run:
 
 ```bash
 pixi run -e [env] upload-blueprint
@@ -315,7 +312,7 @@ pixi run -e [env] upload-blueprint
 
 Run `pixi run -e [env] convert-urdf` once locally.
 It will build the asset model rrd as `rrds/[dataset]/assets/urdf-model.rrd`.
-To upload it to your HF bucket (`s3://<bucket>/assets/`), run:
+To upload it to your bucket (`s3://<bucket>/[dataset]/assets/`), run:
 
 ```bash
 pixi run -e [env] upload-asset

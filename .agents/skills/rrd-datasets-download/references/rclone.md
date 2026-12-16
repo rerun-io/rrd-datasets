@@ -4,8 +4,9 @@ These steps copy converted recordings from the public bucket at `https://public.
 Run the commands from the repository root.
 The rclone commands need [rclone installed](https://rclone.org/install/).
 
-The commands copy LIBERO.
-For MolmoAct2, write `molmoact2` where they say `libero`, and use the `molmo` pixi environment.
+The commands below copy LIBERO.
+For another dataset, replace `libero` in paths with the dataset's folder name, and in `pixi run -e libero` with its pixi environment.
+Both are in the dataset's section under [Datasets](#datasets).
 
 ## 1. Pick a destination
 
@@ -26,7 +27,6 @@ cp examples/libero/rrd_samples.txt rrds/files.txt
 
 For the whole dataset or a part of it, download the manifest, which lists every recording file with its size and episode properties (see [Manifest columns](#manifest-columns)).
 The script below is an example to adapt for each request.
-A script that covers every dataset would need its own filter syntax for different columns and kinds of filters (equality, ranges, text).
 Edit the `wanted` line to pick files, and the script prints their count and size:
 
 ```bash
@@ -49,20 +49,19 @@ print(f"{selected.num_rows} files, {pc.sum(selected['bytes']).as_py() / 1e9:.1f}
 EOF
 ```
 
-Other `wanted` lines:
+Other `wanted` lines that work for every dataset:
 
 ```python
 # Every file, for the whole dataset.
 wanted = pc.is_valid(manifest["path"])
 # Only the base and urdf layers. Keep `base` for a local copy: the register task finds episodes by it.
 wanted = pc.is_in(manifest["layer"], value_set=pa.array(["base", "urdf"]))
-# Only the base layer of libero_10.
-wanted = pc.and_(pc.equal(manifest["suite"], "libero_10"), pc.equal(manifest["layer"], "base"))
-# One MolmoAct2 task.
-wanted = pc.equal(manifest["task"], "spell out CVPR")
 ```
 
-The manifest lists only the recordings and the blueprint, so add the README and the license files (for MolmoAct2, `LICENSE-YAM` instead of `NOTICE`).
+Each dataset's section under [Datasets](#datasets) has more.
+
+The manifest does not list the README and the license files, so add them.
+Each dataset's license files are in its section under [Datasets](#datasets).
 For the whole dataset, add `manifest.parquet` as well:
 
 ```bash
@@ -73,15 +72,10 @@ echo manifest.parquet >> rrds/files.txt  # whole dataset only
 ## 3. Estimate the time
 
 rclone passes every byte through the machine it runs on, so a copy into a bucket downloads and uploads each file there.
-The time is about the total size divided by that machine's throughput:
-
-| Machine that runs rclone      | Throughput       | Whole LIBERO (47.2 GB) | Whole MolmoAct2 (2.42 TB) |
-| ----------------------------- | ---------------- | ---------------------- | ------------------------- |
-| Home connection, 100 Mbit/s   | 10 MB/s          | 80 minutes             | 3 days                    |
-| Office connection, 1 Gbit/s   | 100 MB/s         | 8 minutes              | 7 hours                   |
-| Cloud machine near the bucket | 300 MB/s or more | 3 minutes              | 2 hours                   |
-
+The time is about the total size divided by that machine's throughput.
+For example, at 100 MB/s, the speed of a 1 Gbit/s connection, each TB takes about 3 hours.
 To measure your throughput, copy the sample set first and read the average speed in rclone's summary.
+Measure on a cloud machine too: it is not always faster than an office connection.
 
 Downloads from `public.rrd.store` are free.
 The destination's provider may bill storage and one write request per file, and a cloud machine may bill the upload as outbound traffic.
@@ -109,7 +103,7 @@ In `rrds/libero/`, the example's View and Local Catalog steps work on them uncha
 
 ## Manifest columns
 
-Every manifest has one row per recording file, with these columns:
+Every manifest has one row per recording file, with these file columns:
 
 | Column         | Content                                                                        |
 | -------------- | ------------------------------------------------------------------------------ |
@@ -119,7 +113,78 @@ Every manifest has one row per recording file, with these columns:
 | `recording_id` | Episode id, such as `episode_00800` or `libero_goal/turn_on_the_stove__demo_0` |
 | `sample`       | Whether the file is in the example's `rrd_samples.txt`                         |
 
-The LIBERO layers are `base`, `properties`, `urdf` and `cameras`, and each demo has these properties:
+After these columns, each manifest has the episode's properties, the same on every row of one episode.
+They let you pick episodes, such as the episodes of one task, before you download anything.
+Each dataset's section below lists its properties.
+
+## Datasets
+
+### ABC-130k
+
+The recordings are in the `abc-130k` folder of the bucket, 59.3 TB in total.
+The pixi environment is `abc`, and the license files are `LICENSE` and `LICENSE-YAM`.
+A whole copy takes days (see step 3).
+You can copy everything at once, or split it into several copies, for example one layer folder per copy.
+
+For a local copy, use `rrds/abc-130k-r2` as the destination, since the downloadable `.rrd` files differ from what the example writes to `rrds/abc-130k`.
+The example's View and Local Catalog steps do not apply to these recordings.
+View them with the command under Converted Recordings in `examples/abc-130k/README.md`.
+
+The layers are `base`, `annotation`, `joints`, `urdf` and `video_gop10_640x480`.
+Only the episodes with subtask labels have an `annotation` file.
+`video_gop10_640x480` is optional: it holds the three cameras re-encoded for viewing, at 640×480 with a keyframe every 10 frames.
+It takes 36.4 TB of the 59.3 TB, and the dataset is complete without it, since the base layer keeps the source video.
+
+The manifest has these properties for each episode:
+
+| Column           | Content                                                    |
+| ---------------- | ---------------------------------------------------------- |
+| `task`           | Task, such as `fold_and_stack_the_t_shirts`                |
+| `split`          | `train` or `val`                                           |
+| `station`        | Recording station: `OAK`, `RealSense`, `ZED-X` or `decxin` |
+| `duration_sec`   | Episode length in seconds                                  |
+| `has_annotation` | Whether the episode has subtask labels                     |
+
+Example `wanted` lines:
+
+```python
+# One layer folder.
+wanted = pc.equal(manifest["layer"], "base")
+# Every layer except the optional video layer.
+wanted = pc.not_equal(manifest["layer"], "video_gop10_640x480")
+```
+
+### HIW-500
+
+The recordings are in the `hiw-500` folder of the bucket, 12.2 TB in total.
+The pixi environment is `hiw`, and the license files are `LICENSE` and `LICENSE-UNITREE`.
+
+The layers are `base`, `derived_archetypes`, `urdf`, `odom`, `cameras`, `ir` and `properties`.
+Some episodes have no `derived_archetypes`, `cameras` or `ir` file, because the source episode lacks that data.
+
+The manifest has these properties for each episode:
+
+| Column         | Content                                              |
+| -------------- | ---------------------------------------------------- |
+| `task`         | Task, such as `sweep floor`                          |
+| `scene`        | Scene id from the episode's `info.json`, such as `7` |
+| `duration_sec` | Episode length in seconds                            |
+
+Example `wanted` line:
+
+```python
+# One task.
+wanted = pc.equal(manifest["task"], "sweep floor")
+```
+
+### LIBERO
+
+The recordings are in the `libero` folder of the bucket, 47.2 GB in total.
+The pixi environment is `libero`, and the license files are `LICENSE` and `NOTICE`.
+
+The layers are `base`, `properties`, `urdf` and `cameras`.
+
+The manifest has these properties for each demo:
 
 | Column        | Content                                                                                    |
 | ------------- | ------------------------------------------------------------------------------------------ |
@@ -130,10 +195,31 @@ The LIBERO layers are `base`, `properties`, `urdf` and `cameras`, and each demo 
 | `env_name`    | Simulation environment, such as `Libero_Kitchen_Tabletop_Manipulation`                     |
 | `num_samples` | Number of time steps in the demo                                                           |
 
-The MolmoAct2 layers are `base`, `urdf`, `cameras` and `stats`, and each episode has these properties:
+Example `wanted` line:
+
+```python
+# Only the base layer of libero_10.
+wanted = pc.and_(pc.equal(manifest["suite"], "libero_10"), pc.equal(manifest["layer"], "base"))
+```
+
+### MolmoAct2
+
+The recordings are in the `molmoact2` folder of the bucket, 2.42 TB in total.
+The pixi environment is `molmo`, and the license files are `LICENSE` and `LICENSE-YAM`.
+
+The layers are `base`, `urdf`, `cameras` and `stats`.
+
+The manifest has these properties for each episode:
 
 | Column          | Content                                    |
 | --------------- | ------------------------------------------ |
 | `episode_index` | Episode index in the source dataset        |
 | `task`          | Task instruction, such as `spell out CVPR` |
 | `length`        | Number of frames, at 30 fps                |
+
+Example `wanted` line:
+
+```python
+# One task.
+wanted = pc.equal(manifest["task"], "spell out CVPR")
+```
