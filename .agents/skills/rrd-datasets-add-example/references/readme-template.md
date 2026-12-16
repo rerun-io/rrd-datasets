@@ -109,7 +109,6 @@ The conversion does not redistribute the source dataset: it downloads it at runt
 
 The converted recordings of the whole [Dataset Name] dataset are hosted on a public bucket.
 They are built from source revision [`[short sha]`](https://huggingface.co/datasets/[org/repo]/tree/[full sha]), dated [YYYY-MM-DD], with rerun-sdk [version].
-The bucket's [README](https://public.rrd.store/[dataset]/README.md) lists the files and their licenses.
 
 To download the sample set, the [N] sample [unit]s ([N] [episode]s, [size]), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following from the repository root.
 It downloads the samples into `rrds/[dataset]/` and needs [rclone installed](https://rclone.org/install/):

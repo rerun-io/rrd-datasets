@@ -34,7 +34,6 @@ The conversion does not redistribute the source dataset: it downloads it at runt
 
 The converted recordings of the whole MolmoAct2-BimanualYAM dataset are hosted on a public bucket.
 They are built from source revision [`e9f21ae1`](https://huggingface.co/datasets/allenai/MolmoAct2-BimanualYAM-Dataset/tree/e9f21ae15074330839f2ac25ed4b49d76dfa1f9c), dated 2026-06-11, with rerun-sdk 0.38.1.
-The bucket's [README](https://public.rrd.store/molmoact2/README.md) lists the files and their licenses.
 
 To download the sample set, the three sample file groups (19 episodes, 1.11 GB), listed in [`rrd_samples.txt`](rrd_samples.txt), run the following from the repository root.
 It downloads the samples into `rrds/molmoact2/` and needs [rclone installed](https://rclone.org/install/):
