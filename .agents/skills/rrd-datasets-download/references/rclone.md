@@ -31,7 +31,7 @@ Edit the `wanted` line to pick files, and the script prints their count and size
 
 ```bash
 mkdir -p rrds/libero
-curl -f -o rrds/libero/manifest.parquet https://public.rrd.store/libero/manifest.parquet
+curl -fo rrds/libero/manifest.parquet https://public.rrd.store/libero/manifest.parquet
 pixi run -e libero python - > rrds/files.txt <<'EOF'
 import sys
 
@@ -61,7 +61,6 @@ wanted = pc.is_in(manifest["layer"], value_set=pa.array(["base", "urdf"]))
 Each dataset's section under [Datasets](#datasets) has more.
 
 The manifest does not list the README and the license files, so add them.
-For ABC-Sim bottles, the README includes the attribution and license link, so add only `README.md` in place of the three LIBERO files below.
 Each dataset's license files are in its section under [Datasets](#datasets).
 For the whole dataset, add `manifest.parquet` as well:
 
@@ -230,6 +229,7 @@ wanted = pc.equal(manifest["task"], "spell out CVPR")
 The recordings are in `abc-sim/bottles-in-bin` (22.87 GB).
 Use `rrds/abc-sim/bottles-in-bin` for local downloads.
 Use the `abc` Pixi environment to read the manifest and view the recordings.
+For a different local folder, substitute its path in the View and Local Catalog commands in `examples/abc-sim/bottles-in-bin/README.md`.
 The bucket's `README.md` includes attribution and the license link.
 Add only `README.md` alongside the recordings and, for a full copy, `manifest.parquet`.
 

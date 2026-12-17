@@ -57,5 +57,4 @@ For a longer copy, give the user the command to run in their own terminal, insid
 
 After a local copy into `rrds/<folder>/`, point the user to the README's View and Local Catalog steps.
 For ABC-130k, point to the view command in the README's Converted Recordings section instead, since the shared recordings differ from what the example's code writes.
-For ABC-Sim bottles, substitute the chosen folder in the View and Local Catalog commands in `examples/abc-sim/bottles-in-bin/README.md`.
-For other examples in another local folder, the register task needs the folder's absolute path in `--rrd-dir`.
+For another local folder, the register task needs the folder's absolute path in `--rrd-dir`.
