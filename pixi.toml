@@ -7,7 +7,7 @@
 # and `pixi run TASK` to run it.
 #
 # This is the single manifest of the whole repository: every example under
-# examples/ registers a feature, two environments, and its dataset tasks here.
+# examples/ registers its features, environments, and dataset tasks here.
 # Example pyproject.toml files hold package metadata only.
 
 [workspace]
@@ -27,17 +27,18 @@ version = "0.1.0"
 
 
 # ─── common: the shared example toolchain ────────────────────────────────────
-# One Python and one rerun-sdk for every example, pinned exactly once so a
-# version bump stays a one-line change. Example environments compose this feature.
+# One Python and one rerun-sdk for every converter example, pinned exactly once
+# so a version bump stays a one-line change. Example environments compose this
+# feature.
 
 [feature.common.dependencies]
 python = "3.12.*"
 
 [feature.common.pypi-dependencies]
-# rerun-sdk is PyPI-only, and one version holds repo-wide. Pinned exact, not a
-# wildcard: `.rrd` and `.rbl` output depends on the version, so a patch release
-# arrives as a deliberate commit. The example pyprojects pin the same version —
-# theirs is what the Modal images install.
+# rerun-sdk is PyPI-only, and one version holds for every converter. Pinned
+# exact, not a wildcard: `.rrd` and `.rbl` output depends on the version, so a
+# patch release arrives as a deliberate commit. The example pyprojects pin the
+# same version — theirs is what the Modal images install.
 rerun-sdk = "==0.43.1"
 # The shared tools every example composes; not declared in example pyprojects —
 # the Modal images ship its source instead (no index carries a path dependency).
@@ -504,6 +505,23 @@ cwd = "examples/molmoact2"
 description = "Upload the dataset's arm model assets"
 
 
+# ─── abc-sim ──────────────────────────────────────────────────────────────────
+# Converted recordings only: no converter package or -dev environment.
+
+[feature.abc-sim.dependencies]
+python = "3.12.*"
+
+[feature.abc-sim.pypi-dependencies]
+# Pinned apart from `common`: this example only reads recordings, so its SDK
+# may differ from the converters' pin. The catalog extra brings datafusion,
+# which CatalogClient needs.
+rerun-sdk = { version = "==0.47.0", extras = ["catalog"] }
+
+[feature.abc-sim.tasks.register]
+cmd = "python examples/abc-sim/bottles-in-bin/register.py"
+description = "Register the downloaded recordings in a catalog"
+
+
 [environments]
 default = { features = ["dev"] }
 serve = { features = ["common", "serve-tasks"], no-default-feature = true }
@@ -556,3 +574,4 @@ molmo-dev = { features = [
     "molmoact2",
     "dev",
 ], solve-group = "molmo", no-default-feature = true }
+abc-sim = { features = ["abc-sim"], no-default-feature = true }
