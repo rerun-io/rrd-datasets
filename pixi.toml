@@ -506,8 +506,7 @@ description = "Upload the dataset's arm model assets"
 
 
 # ─── abc-sim ──────────────────────────────────────────────────────────────────
-# Converted recordings only: no converter package, dataset tasks, or -dev
-# environment.
+# Converted recordings only: no converter package or -dev environment.
 
 [feature.abc-sim.dependencies]
 python = "3.12.*"
@@ -517,6 +516,10 @@ python = "3.12.*"
 # may differ from the converters' pin. The catalog extra brings datafusion,
 # which CatalogClient needs.
 rerun-sdk = { version = "==0.47.0", extras = ["catalog"] }
+
+[feature.abc-sim.tasks.register]
+cmd = "python examples/abc-sim/bottles-in-bin/register.py"
+description = "Register the downloaded recordings in a catalog"
 
 
 [environments]

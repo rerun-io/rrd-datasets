@@ -77,24 +77,24 @@ To select episodes by bottle count or copy specific layers to your own bucket, f
 
 ### Local Catalog
 
-Start a catalog with `pixi run -e abc-sim rerun server`.
-From a second terminal at the repository root, register the downloaded layers under the same dataset name used in the article.
-You can run this again after downloading more episodes.
+Register the downloaded episodes to a [catalog server](https://rerun.io/docs/concepts/how-does-rerun-work#catalog-server), then browse, sort, filter, and query them as one dataset.
+
+Start a local server:
 
 ```bash
-pixi run -e abc-sim python - <<'PY'
-from pathlib import Path
-
-from rerun.catalog import CatalogClient, OnDuplicateSegmentLayer
-
-client = CatalogClient("rerun+http://127.0.0.1:51234")
-dataset = client.create_dataset("abc-sim-bottles-in-bin", exist_ok=True)
-root = Path("rrds/abc-sim/bottles-in-bin").resolve()
-for layer in ("base", "sim_state", "warp_rm_scores"):
-    files = sorted(path.as_uri() for path in (root / layer).glob("*.rrd"))
-    if files:
-        dataset.register(files, layer_name=layer, on_duplicate=OnDuplicateSegmentLayer.SKIP).wait()
-PY
+pixi run -e abc-sim rerun server   # start an in-memory catalog server (leave running)
 ```
 
-Open the catalog with `pixi run -e abc-sim rerun rerun+http://127.0.0.1:51234`.
+In another shell, register the downloaded episodes under the dataset name the article uses:
+
+```bash
+pixi run -e abc-sim register   # register all episodes as the `abc-sim-bottles-in-bin` dataset
+```
+
+Run it again after downloading more episodes: it adds the new ones and skips the ones already registered.
+
+Browse them in the Rerun Viewer:
+
+```bash
+pixi run -e abc-sim rerun rerun+http://127.0.0.1:51234
+```
