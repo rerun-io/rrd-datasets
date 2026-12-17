@@ -223,3 +223,34 @@ Example `wanted` line:
 # One task.
 wanted = pc.equal(manifest["task"], "spell out CVPR")
 ```
+
+### ABC-Sim — Bottles in Bin
+
+The recordings are in `abc-sim/bottles-in-bin` (22.87 GB).
+Use `rrds/abc-sim/bottles-in-bin` for local downloads.
+Use the `abc` Pixi environment to read the manifest and view the recordings.
+For a different local folder, substitute its path in the View and Local Catalog commands in `examples/abc-sim/bottles-in-bin/README.md`.
+The bucket's `README.md` includes attribution and the license link.
+Add only `README.md` alongside the recordings and, for a full copy, `manifest.parquet`.
+
+The three layers are `base`, `sim_state`, and `warp_rm_scores`.
+The original dataset lacks full simulator state for episodes 2264 and 2344, so these episodes have no `sim_state` layer.
+The sample set contains episodes 172, 274, and 1707 (23.7 MB).
+
+The manifest has these properties for each episode:
+
+| Column                        | Content                                    |
+| ----------------------------- | ------------------------------------------ |
+| `episode_index`               | Episode index in the source release        |
+| `split`                       | `train_sim`                                |
+| `frame_count`                 | Number of frames in the episode            |
+| `fps`                         | Frame rate in Hz (30)                      |
+| `bottle_count`                | Number of bottles in the scene (2–6)       |
+| `source_renderer`             | `mjwarp` or `mjgl`                         |
+| `source_full_state_available` | Whether the episode has a `sim_state` file |
+
+To copy every layer of the six-bottle episodes, use this filter.
+
+```python
+wanted = pc.equal(manifest["bottle_count"], 6)
+```

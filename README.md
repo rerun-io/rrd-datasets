@@ -63,7 +63,11 @@ Currently supported datasets, with their converted recordings on the public buck
 | [HIW-500](examples/hiw-500)                 | Humanoid                      | MCAP     | [link](examples/hiw-500/README.md#converted-recordings)   |
 | [LIBERO](examples/libero)                   | (Sim) single arm manipulation | HDF5     | [link](examples/libero/README.md#converted-recordings)    |
 | [MolmoAct2-BimanualYAM](examples/molmoact2) | Bi-manual arm                 | LeRobot3 | [link](examples/molmoact2/README.md#converted-recordings) |
+| [ABC-Sim — Bottles in Bin][abc-sim]         | (Sim) bi-manual manipulation  | LeRobot3 | [link][abc-sim-rrds]                                      |
 | _More to come_                              |                               |          |                                                           |
+
+[abc-sim]: examples/abc-sim/bottles-in-bin
+[abc-sim-rrds]: examples/abc-sim/bottles-in-bin/README.md#converted-recordings
 
 ## Repository structure
 

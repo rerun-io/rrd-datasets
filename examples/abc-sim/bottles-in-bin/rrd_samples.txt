@@ -1,0 +1,11 @@
+# The sample set, as paths in the abc-sim/bottles-in-bin folder of https://public.rrd.store
+README.md
+base/000172-019e1f67-c192-7522-8f89-48888370b4cd.rrd
+sim_state/000172-019e1f67-c192-7522-8f89-48888370b4cd.rrd
+warp_rm_scores/000172-019e1f67-c192-7522-8f89-48888370b4cd.rrd
+base/000274-019e1fd0-1383-7624-9bc3-a67445bc9090.rrd
+sim_state/000274-019e1fd0-1383-7624-9bc3-a67445bc9090.rrd
+warp_rm_scores/000274-019e1fd0-1383-7624-9bc3-a67445bc9090.rrd
+base/001707-019e25b7-55a1-712d-a1a1-8a9df330e68a.rrd
+sim_state/001707-019e25b7-55a1-712d-a1a1-8a9df330e68a.rrd
+warp_rm_scores/001707-019e25b7-55a1-712d-a1a1-8a9df330e68a.rrd
