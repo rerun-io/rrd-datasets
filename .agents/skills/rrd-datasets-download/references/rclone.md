@@ -228,7 +228,7 @@ wanted = pc.equal(manifest["task"], "spell out CVPR")
 
 The recordings are in `abc-sim/bottles-in-bin` (22.87 GB).
 Use `rrds/abc-sim/bottles-in-bin` for local downloads.
-Use the `abc` Pixi environment to read the manifest and view the recordings.
+Use the `abc-sim` Pixi environment to read the manifest and view the recordings.
 For a different local folder, substitute its path in the View and Local Catalog commands in `examples/abc-sim/bottles-in-bin/README.md`.
 The bucket's `README.md` includes attribution and the license link.
 Add only `README.md` alongside the recordings and, for a full copy, `manifest.parquet`.

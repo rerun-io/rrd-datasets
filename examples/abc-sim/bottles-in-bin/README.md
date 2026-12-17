@@ -46,11 +46,8 @@ Open all three layers of episode 1707 together in the Rerun Viewer.
 Watch the right arm make a second attempt at grasping the white bottle while the left arm picks up another bottle.
 
 ```bash
-pixi run -e abc rerun rrds/abc-sim/bottles-in-bin/*/001707-*.rrd
+pixi run -e abc-sim rerun rrds/abc-sim/bottles-in-bin/*/001707-*.rrd
 ```
-
-> **Note:** The WARP-RM files were written with a newer SDK than the one pinned here.
-> The pinned version warns about the file version when opening these recordings.
 
 Replace `001707` with `000172` to inspect the first pickup, or with `000274` to see the robot keep moving after all six bottles are in the bin.
 In episode 274, jump to frame 1,254 and compare the cameras with `/sim/staircase/n_in_bin`.
@@ -64,7 +61,7 @@ Files that already match in size are skipped.
 ```bash
 mkdir -p rrds/abc-sim/bottles-in-bin
 curl -fLo rrds/abc-sim/bottles-in-bin/manifest.parquet https://public.rrd.store/abc-sim/bottles-in-bin/manifest.parquet
-pixi run -e abc python - > rrds/abc-sim/bottles-in-bin/files.txt <<'PY'
+pixi run -e abc-sim python - > rrds/abc-sim/bottles-in-bin/files.txt <<'PY'
 import pyarrow.parquet as pq
 
 manifest = pq.read_table("rrds/abc-sim/bottles-in-bin/manifest.parquet")
@@ -80,12 +77,12 @@ To select episodes by bottle count or copy specific layers to your own bucket, f
 
 ### Local Catalog
 
-Start a catalog with `pixi run serve`.
+Start a catalog with `pixi run -e abc-sim rerun server`.
 From a second terminal at the repository root, register the downloaded layers under the same dataset name used in the article.
 You can run this again after downloading more episodes.
 
 ```bash
-pixi run -e abc python - <<'PY'
+pixi run -e abc-sim python - <<'PY'
 from pathlib import Path
 
 from rerun.catalog import CatalogClient, OnDuplicateSegmentLayer
@@ -100,4 +97,4 @@ for layer in ("base", "sim_state", "warp_rm_scores"):
 PY
 ```
 
-Open the catalog with `pixi run -e abc rerun rerun+http://127.0.0.1:51234`.
+Open the catalog with `pixi run -e abc-sim rerun rerun+http://127.0.0.1:51234`.
