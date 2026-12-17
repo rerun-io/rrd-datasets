@@ -1,12 +1,14 @@
 # ABC-Sim — Bottles in Bin
 
 In this [ABC-Sim](https://github.com/amazon-far/abc/tree/main/abc_sim) task, a two-armed robot picks up two to six plastic bottles and puts them in a bin.
-In episode 1707, the right gripper closes around a bottle and comes up empty.
-While the left arm picks up another bottle, the right arm comes back for a second attempt.
 
-We use this dataset in our upcoming article _Curating robot training data with Rerun_ to study which parts of a demonstration to keep for training.
-With `rerun_curation`, we can keep the successful retry while excluding the movements after the last bottle lands in the bin.
-We train a policy on each selection and compare how many bottles it puts in the bin.
+With `rerun_curation`, we can explore a dataset and select whole episodes or specific time intervals (spans) for training.
+For example, we can deduplicate similar movements across episodes, select a diverse set of grasps, or exclude a long pause from an otherwise successful pickup.
+We can combine model scores with our own rules, compare the resulting selections alongside the original videos, and train directly from the selected spans.
+
+In our upcoming article _Curating robot training data with Rerun_, we compare two curation methods, [WARP-RM](https://arxiv.org/abs/2606.28320) and [SCIZOR](https://arxiv.org/abs/2505.22626), across 5,049 successful pickups.
+In episode 172, for example, SCIZOR selects the approach to the first bottle while WARP-RM selects the start of the lift.
+We then train a policy on each selection and compare how many bottles it puts in the bin across the same 100 scenes.
 
 ## Dataset
 
@@ -40,6 +42,7 @@ rclone copy :http:abc-sim/bottles-in-bin rrds/abc-sim/bottles-in-bin \
 ### View
 
 Open all three layers of episode 1707 together in the Rerun Viewer.
+Watch the right arm make a second attempt at grasping the white bottle while the left arm picks up another bottle.
 
 ```bash
 pixi run -e abc rerun rrds/abc-sim/bottles-in-bin/*/001707-*.rrd
