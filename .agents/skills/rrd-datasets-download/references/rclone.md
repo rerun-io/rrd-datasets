@@ -228,12 +228,13 @@ wanted = pc.equal(manifest["task"], "spell out CVPR")
 ### ABC-Sim — Bottles in Bin
 
 The recordings are in `abc-sim/bottles-in-bin` (22.87 GB).
-Use the `abc` pixi environment and `rrds/abc-sim/bottles-in-bin` for local downloads.
+Use `rrds/abc-sim/bottles-in-bin` for local downloads.
+Use the `abc` Pixi environment to read the manifest and view the recordings.
 The bucket's `README.md` includes attribution and the license link.
 Add only `README.md` alongside the recordings and, for a full copy, `manifest.parquet`.
 
 The three layers are `base`, `sim_state`, and `warp_rm_scores`.
-Episodes 2264 and 2344 have no `sim_state` file.
+The original dataset lacks full simulator state for episodes 2264 and 2344, so these episodes have no `sim_state` layer.
 The sample set contains episodes 172, 274, and 1707 (23.7 MB).
 
 The manifest has these properties for each episode:

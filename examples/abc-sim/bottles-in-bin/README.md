@@ -24,7 +24,7 @@ Each episode has a recording ID shared by its layers and a `frame_index` timelin
 | `sim_state`      |    2,336 | Simulator positions, per-bottle placement, and the number of bottles in the bin                                                             |
 | `warp_rm_scores` |    2,338 | Progress and its rate of change, estimated from the overhead camera by [WARP-RM](https://huggingface.co/uynitsuj/warp-rm-sim-bottles-sss15) |
 
-Episodes 2264 and 2344 have no full simulator state in the source and retain the original MJGL video.
+The original dataset lacks full simulator state for episodes 2264 and 2344, so these episodes have no `sim_state` layer.
 The saved WARP-RM scores let you change the selection threshold without running the model again.
 
 ### Download the sample
