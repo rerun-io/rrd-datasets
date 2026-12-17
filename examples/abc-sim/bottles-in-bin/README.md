@@ -6,9 +6,10 @@ With `rerun_curation`, we can explore a dataset and select whole episodes or spe
 For example, we can deduplicate similar movements across episodes, select a diverse set of grasps, or exclude a long pause from an otherwise successful pickup.
 We can combine model scores with our own rules, compare the resulting selections alongside the original videos, and train directly from the selected spans.
 
-In our upcoming article _Curating robot training data with Rerun_, we compare two curation methods, [WARP-RM](https://arxiv.org/abs/2606.28320) and [SCIZOR](https://arxiv.org/abs/2505.22626), across 5,049 successful pickups.
-In episode 172, for example, SCIZOR selects the approach to the first bottle while WARP-RM selects the start of the lift.
-We then train a policy on each selection and compare how many bottles it puts in the bin across the same 100 scenes.
+In our upcoming article _Curating robot training data with Rerun_, we use this dataset to see whether curating the demonstrations helps a policy put more bottles in the bin.
+We try several approaches, from selecting diverse episodes with [FAKTUAL](https://arxiv.org/abs/2603.11634) to selecting spans within episodes with [WARP-RM](https://arxiv.org/abs/2606.28320) and [SCIZOR](https://arxiv.org/abs/2505.22626).
+We also use a coding agent to write rules based on what we see in the recordings, then try those rules on their own and in combination with WARP-RM.
+We fine-tune a policy on each selection and compare it with the full-data baseline on the same 100 scenes.
 
 ## Dataset
 
