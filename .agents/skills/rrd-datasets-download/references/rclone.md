@@ -31,7 +31,7 @@ Edit the `wanted` line to pick files, and the script prints their count and size
 
 ```bash
 mkdir -p rrds/libero
-curl -fo rrds/libero/manifest.parquet https://public.rrd.store/libero/manifest.parquet
+curl -f -o rrds/libero/manifest.parquet https://public.rrd.store/libero/manifest.parquet
 pixi run -e libero python - > rrds/files.txt <<'EOF'
 import sys
 
@@ -61,6 +61,7 @@ wanted = pc.is_in(manifest["layer"], value_set=pa.array(["base", "urdf"]))
 Each dataset's section under [Datasets](#datasets) has more.
 
 The manifest does not list the README and the license files, so add them.
+For ABC-Sim bottles, the README includes the attribution and license link, so add only `README.md` in place of the three LIBERO files below.
 Each dataset's license files are in its section under [Datasets](#datasets).
 For the whole dataset, add `manifest.parquet` as well:
 
@@ -222,4 +223,33 @@ Example `wanted` line:
 ```python
 # One task.
 wanted = pc.equal(manifest["task"], "spell out CVPR")
+```
+
+### ABC-Sim — Bottles in Bin
+
+The recordings are in `abc-sim/bottles-in-bin` (22.87 GB).
+Use the `abc` pixi environment and `rrds/abc-sim/bottles-in-bin` for local downloads.
+The bucket's `README.md` includes attribution and the license link.
+Add only `README.md` alongside the recordings and, for a full copy, `manifest.parquet`.
+
+The three layers are `base`, `sim_state`, and `warp_rm_scores`.
+Episodes 2264 and 2344 have no `sim_state` file.
+The sample set contains episodes 172, 274, and 1707 (23.7 MB).
+
+The manifest has these properties for each episode:
+
+| Column                        | Content                                    |
+| ----------------------------- | ------------------------------------------ |
+| `episode_index`               | Episode index in the source release        |
+| `split`                       | `train_sim`                                |
+| `frame_count`                 | Number of frames in the episode            |
+| `fps`                         | Frame rate in Hz (30)                      |
+| `bottle_count`                | Number of bottles in the scene (2–6)       |
+| `source_renderer`             | `mjwarp` or `mjgl`                         |
+| `source_full_state_available` | Whether the episode has a `sim_state` file |
+
+To copy every layer of the six-bottle episodes, use this filter.
+
+```python
+wanted = pc.equal(manifest["bottle_count"], 6)
 ```

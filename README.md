@@ -57,13 +57,14 @@ npx skills experimental_install
 
 Currently supported datasets, with their converted recordings on the public bucket at `public.rrd.store`:
 
-| Dataset                                     | Domain                        | Input    | Converted recordings                                      |
-| ------------------------------------------- | ----------------------------- | -------- | --------------------------------------------------------- |
-| [ABC-130k](examples/abc-130k)               | Bi-manual arm                 | MCAP     | [link](examples/abc-130k/README.md#converted-recordings)  |
-| [HIW-500](examples/hiw-500)                 | Humanoid                      | MCAP     | [link](examples/hiw-500/README.md#converted-recordings)   |
-| [LIBERO](examples/libero)                   | (Sim) single arm manipulation | HDF5     | [link](examples/libero/README.md#converted-recordings)    |
-| [MolmoAct2-BimanualYAM](examples/molmoact2) | Bi-manual arm                 | LeRobot3 | [link](examples/molmoact2/README.md#converted-recordings) |
-| _More to come_                              |                               |          |                                                           |
+| Dataset                                                     | Domain                        | Input    | Converted recordings                                                   |
+| ----------------------------------------------------------- | ----------------------------- | -------- | ---------------------------------------------------------------------- |
+| [ABC-130k](examples/abc-130k)                               | Bi-manual arm                 | MCAP     | [link](examples/abc-130k/README.md#converted-recordings)               |
+| [HIW-500](examples/hiw-500)                                 | Humanoid                      | MCAP     | [link](examples/hiw-500/README.md#converted-recordings)                |
+| [LIBERO](examples/libero)                                   | (Sim) single arm manipulation | HDF5     | [link](examples/libero/README.md#converted-recordings)                 |
+| [MolmoAct2-BimanualYAM](examples/molmoact2)                 | Bi-manual arm                 | LeRobot3 | [link](examples/molmoact2/README.md#converted-recordings)              |
+| [ABC-Sim — Bottles in Bin](examples/abc-sim/bottles-in-bin) | (Sim) bi-manual manipulation  | LeRobot3 | [link](examples/abc-sim/bottles-in-bin/README.md#converted-recordings) |
+| _More to come_                                              |                               |          |                                                                        |
 
 ## Repository structure
 
@@ -75,7 +76,8 @@ The repository is organized around self-contained dataset examples, with shared 
     data/           created locally by the tasks  (gitignored)
     rrds/           downloads and converted recordings (gitignored)
 
-Each example is a small Python package:
+The [ABC-Sim bottles example](examples/abc-sim/bottles-in-bin) starts with converted recordings and uses the `abc` environment.
+Each conversion example is a small Python package:
 
     examples/<dataset>/
         README.md       source, license, mapping to Rerun, how to run
@@ -86,7 +88,7 @@ It registers its pixi tasks in `pixi.toml` and generates its default blueprint u
 
 ## How it works
 
-Each example follows the same pipeline.
+Each conversion example follows the same pipeline.
 If you only need the data, skip the conversion: download the converted recordings and start at the Viewer.
 
     📥 Download a sample of the source dataset
